@@ -2984,6 +2984,15 @@ body {
     padding: clamp(1rem, 3vw, 2.25rem);
 }
 
+#nezumitori .project-hero-visual--screen {
+    aspect-ratio: 3912 / 3043;
+}
+
+#nezumitori .project-hero-visual--screen img {
+    object-fit: cover;
+    padding: 0;
+}
+
 .project-toc {
     background: var(--color-surface-raised);
     border-bottom: 1px solid var(--portfolio-border);
@@ -3078,6 +3087,68 @@ body {
 
 .post .project-highlight-grid article {
     border-top: 2px solid var(--portfolio-accent-strong);
+}
+
+#nezumitori .nezumitori-character-grid {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+#nezumitori .nezumitori-character-grid article {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+#nezumitori .nezumitori-character-grid img {
+    display: block;
+    height: 12rem;
+    margin: 0 auto 0.75rem;
+    max-width: 16rem;
+    object-fit: contain;
+    width: 100%;
+}
+
+#nezumitori .nezumitori-character-grid h3 {
+    margin-bottom: 0;
+    text-align: center;
+    width: 100%;
+}
+
+#nezumitori .nezumitori-credit-line {
+    color: var(--portfolio-muted);
+    font-size: 0.82rem;
+    margin: 0.75rem 0 0;
+}
+
+#nezumitori .nezumitori-interaction-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-top: 1.5rem;
+}
+
+#nezumitori .nezumitori-interaction-grid article {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    min-width: 0;
+    padding: 1rem;
+}
+
+#nezumitori .nezumitori-interaction-grid h3 {
+    color: var(--portfolio-accent-strong);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+#nezumitori .nezumitori-interaction-grid video {
+    aspect-ratio: 16 / 9;
+    background: var(--color-media-background);
+    border-radius: calc(var(--portfolio-radius) * 0.7);
+    display: block;
+    object-fit: contain;
+    width: 100%;
 }
 
 .post .project-highlight-grid h3,

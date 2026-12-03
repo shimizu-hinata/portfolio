@@ -1,0 +1,204 @@
+<!DOCTYPE HTML>
+<!--
+	Future Imperfect by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="2D探索ゲーム「ねずみとり / MouseTrap」を作るうえで大切にしたこと、公開中のデモ、操作方法を紹介します。" />
+	<title>ねずみとり / MouseTrap | Game Portfolio</title>
+	<script src="assets/js/theme-init.js"></script>
+	<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+
+<body class="is-preload">
+	<div id="wrapper">
+		<div id="main">
+			<article class="post" id="nezumitori">
+				<ul class="actions">
+					<li><a href="index.html#projects" class="button small">作品一覧に戻る</a></li>
+				</ul>
+				<header class="project-header">
+					<div class="title">
+						<div class="project-genres">
+							<p class="project-genre">2D探索アドベンチャー</p>
+							<p class="project-genre">パズル</p>
+							<p class="project-genre">Unity 6</p>
+						</div>
+						<h1>ねずみとり</h1>
+						<p>二人で制作した2D探索ゲームです。私はプログラミングとプランナー補佐を担当し、会話やアイテム、部屋の仕掛けを手がかりに先へ進む探索を形にしました。</p>
+					</div>
+					<figure class="project-hero-visual project-hero-visual--screen">
+						<img src="images/Nezumitori/TitleScene.png" alt="ねずみとりのタイトルロゴ" fetchpriority="high" />
+					</figure>
+				</header>
+
+				<section class="project-at-a-glance" id="project-summary">
+					<h2>私が担当したプログラミング</h2>
+					<p>会話の進行、アイテム取得、キャラクター切り替え、部屋移動など、探索の進行に関わるプログラムを担当しました。図書室で本を集めて本棚に戻す仕掛けでは、探索で得たものが次の行動につながる流れを実装しています。</p>
+					<p class="nezumitori-credit-line" id="team"><strong>制作体制:</strong> 2名 / 私: プログラミング・プランナー補佐 / 共同制作者: 企画発足・デザイン・プランナー</p>
+				</section>
+
+				<details class="project-navigation">
+					<summary>このページ内を移動</summary>
+					<nav class="project-toc" aria-label="作品ページの目次">
+						<a href="#project-summary">私が担当したプログラミング</a>
+						<a href="#team">制作体制</a>
+						<a href="#download">実行ファイル</a>
+						<a href="#concept">企画のはじまり</a>
+						<a href="#current-demo">いま遊べるデモ</a>
+						<a href="#interaction-highlights">こだわった実装</a>
+						<a href="#controls">遊ぶときの操作</a>
+						<a href="#characters">人物と謎解き</a>
+						<a href="#gameplay">プレイ映像</a>
+						<a href="#project-links">関連リンク</a>
+					</nav>
+				</details>
+
+				<section class="download-panel" id="download" aria-labelledby="download-title">
+					<h2 id="download-title">実行ファイル</h2>
+					<ul class="actions download-actions">
+						<li><a href="https://drive.google.com/file/d/1TGgH_VYxalOJYnn1BZGu6jn8444vmU6E/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">Google Driveからダウンロード</a></li>
+					</ul>
+				</section>
+
+				<section id="concept">
+					<h2>企画のはじまり</h2>
+					<p>企画資料には、少女と仲間たちが孤児院を訪れ、不思議な火の精「火のコ」と出会う物語が描かれています。部屋を一つずつ調べ、隠された場所の手がかりを探す構想です。</p>
+					<p>私はプランナー補佐としてこの企画に参加しました。かわいらしいキャラクターたちと、少し謎めいた場所を歩き回る組み合わせが印象に残っています。企画資料の孤児院と現在公開しているデモでは舞台が異なり、デモは学校が舞台です。企画当初の物語全体が、そのまま遊べる状態ではありません。</p>
+					<figure class="image fit">
+						<img src="images/Nezumitori/GroupPhoto.png" alt="ねずみとりのキャラクターたちが集まったイラスト" loading="lazy" decoding="async" />
+					</figure>
+				</section>
+
+				<section class="design-flow-section" id="current-demo">
+					<h2>いま遊べるデモ</h2>
+					<p>現在公開しているのは、職員室から図書室へ進み、本を返却するとデモ用エンディングにたどり着く短いルートです。人物や物に話しかけたり、アイテムを集めたりしながら、次に行ける場所を探します。</p>
+					<p>図書室では、散らばった本を集めて本棚に正しい順番で戻します。私自身、この「探索で集めたものが最後の仕掛けにつながる」流れが気に入っています。まずはこの部分を通して、会話・アイテム・部屋移動が一つの進行につながる感覚を見てもらえたらうれしいです。</p>
+					<p>一方、企画に登場する教室・個室・院長室・秘密の部屋は、シーン自体はありますが、現在のデモからは移動できません。ここは、作品全体の完成版ではなく、いま実際に遊べる範囲として紹介しています。</p>
+				</section>
+
+				<section id="interaction-highlights">
+					<h2>私がこだわったインタラクト</h2>
+					<p>私が特にこだわったのは、対象を調べるところから、アイテムを使って仕掛けを解くところまでをつなぐ仕組みです。調べられる条件を満たしたものだけに目印を出し、EキーやSpaceで会話や取得などの処理へ進みます。</p>
+					<p>インベントリの並べ替え・合成UIは、レシピごとに「順番が必要か」「何を消費するか」を設定できるようにしました。配置を間違えてもアイテムは消費せず、やり直せます。正解したときに、レシピの設定に応じて素材またはレシピを消費し、完成品をインベントリに加えます。本棚への本の返却など、専用の仕掛けは別のUIとして分けています。</p>
+					<p>動画では、アイテムの合成と、破れたメモ・肖像画を正しい順番に並べる仕掛けを紹介しています。</p>
+					<div class="nezumitori-interaction-grid">
+						<article>
+							<h3>アイテムを組み合わせる</h3>
+							<video controls preload="metadata" playsinline aria-label="アイテムを組み合わせるUIのデモ">
+								<source src="movies/Nezumitori/合成-UI_01.mp4" type="video/mp4" />
+								このブラウザーでは動画を再生できません。
+							</video>
+						</article>
+						<article>
+							<h3>破れたメモを並べ替える</h3>
+							<video controls preload="metadata" playsinline aria-label="破れたメモを並べ替えるUIのデモ">
+								<source src="movies/Nezumitori/合成-UI_02.mp4" type="video/mp4" />
+								このブラウザーでは動画を再生できません。
+							</video>
+						</article>
+						<article>
+							<h3>肖像画の順番を考える</h3>
+							<video controls preload="metadata" playsinline aria-label="肖像画を正しい順番に並べるUIのデモ">
+								<source src="movies/Nezumitori/肖像画-UI.mp4" type="video/mp4" />
+								このブラウザーでは動画を再生できません。
+							</video>
+						</article>
+					</div>
+				</section>
+
+				<section id="controls">
+					<h2>遊ぶときの操作</h2>
+					<p>まずはWASDで歩き、気になる対象の近くでEキーかSpaceを押してみてください。会話や画面操作には、次の入力を使います。</p>
+					<div class="table-wrapper">
+						<table>
+							<thead>
+								<tr><th>キー・入力</th><th>操作</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>W / A / S / D</td><td>プレイヤーを移動</td></tr>
+								<tr><td>E / Space</td><td>近くの対象を調べる／会話を進める。文字表示中は全文を表示</td></tr>
+								<tr><td>左クリック</td><td>会話を進める。インタラクト中は対象を調べる／操作を解除</td></tr>
+								<tr><td>Tab</td><td>インベントリを開閉</td></tr>
+								<tr><td>Q</td><td>キャラクター情報を開閉</td></tr>
+								<tr><td>1～5</td><td>解放済みキャラクターに切り替え</td></tr>
+								<tr><td>Escape</td><td>インベントリ、キャラクター情報、部屋移動画面を閉じる</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>部屋移動画面はE、Spaceでも閉じられます。</p>
+				</section>
+
+				<section id="characters">
+					<h2>人物と謎解き</h2>
+					<p>私が面白いと感じているのは、登場人物それぞれの知識や特徴を、部屋の探索や謎解きに結びつけるところです。企画資料には、主人公の少女や弟、火のコ、眼鏡の少年、不良少年、ツインテールの少女が登場します。</p>
+					<p>ただし、現在のデモでイベントによる操作解放を確認できるのは、少女・少年・眼鏡少年です。下のイラストには企画段階のキャラクターも含まれており、全員をいま操作できるわけではありません。</p>
+					<div class="project-highlight-grid nezumitori-character-grid">
+						<article>
+							<img src="images/Nezumitori/Character_少女.png" alt="少女のキャラクターイラスト" loading="lazy" decoding="async" />
+							<h3>少女</h3>
+						</article>
+						<article>
+							<img src="images/Nezumitori/Character_少年.png" alt="少年のキャラクターイラスト" loading="lazy" decoding="async" />
+							<h3>少年</h3>
+						</article>
+						<article>
+							<img src="images/Nezumitori/Character_眼鏡少年.png" alt="眼鏡少年のキャラクターイラスト" loading="lazy" decoding="async" />
+							<h3>眼鏡少年</h3>
+						</article>
+						<article>
+							<img src="images/Nezumitori/Character_不良少年.png" alt="不良少年のキャラクターイラスト" loading="lazy" decoding="async" />
+							<h3>不良少年</h3>
+						</article>
+						<article>
+							<img src="images/Nezumitori/Character_ツインテール少女.png" alt="ツインテール少女のキャラクターイラスト" loading="lazy" decoding="async" />
+							<h3>ツインテールの少女</h3>
+						</article>
+					</div>
+				</section>
+
+				<section id="gameplay">
+					<h2>プレイ映像</h2>
+					<div class="kaomoji-video">
+						<div class="js-video-player" data-video-url="https://www.youtube.com/embed/mZq_IK0HRl0"></div>
+						<p><a href="https://www.youtube.com/watch?v=mZq_IK0HRl0" target="_blank" rel="noopener noreferrer">動画が表示されない場合はYouTubeで見る</a></p>
+					</div>
+				</section>
+
+				<section id="project-links">
+					<h2>開発資料・ソースコード</h2>
+					<ul class="actions project-quick-links">
+						<li><a href="https://github.com/HinataPiyo/MouseTrap" class="button small" target="_blank" rel="noopener noreferrer">GitHubリポジトリ</a></li>
+						<li><a href="https://github.com/HinataPiyo/MouseTrap/blob/main/README.md" class="button small" target="_blank" rel="noopener noreferrer">README・操作方法</a></li>
+						<li><a href="https://github.com/HinataPiyo/MouseTrap/blob/main/Docs/GAME_OVERVIEW.md" class="button small" target="_blank" rel="noopener noreferrer">ゲーム概要・実装状況</a></li>
+						<li><a href="https://github.com/HinataPiyo/MouseTrap/blob/main/Docs/DEVELOPMENT.md" class="button small" target="_blank" rel="noopener noreferrer">開発ガイド・主要システム</a></li>
+						<li><a href="https://github.com/HinataPiyo/MouseTrap/blob/main/Docs/INTERACT_SYSTEM.md" class="button small" target="_blank" rel="noopener noreferrer">インタラクト・合成UIの設計</a></li>
+					</ul>
+					<p class="download-note">Unity 6（6000.0.51f1）、Input System、Universal Render Pipeline、UI Toolkit、uGUIを使用。</p>
+				</section>
+
+				<footer>
+					<ul class="stats">
+						<li>Unity 6</li>
+						<li>C#</li>
+						<li>Input System</li>
+						<li>UI Toolkit</li>
+					</ul>
+				</footer>
+			</article>
+		</div>
+	</div>
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+	<script src="assets/js/site.js"></script>
+</body>
+
+</html>
