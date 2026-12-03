@@ -2756,6 +2756,10 @@ body {
     grid-column: span 5;
 }
 
+.portfolio-home .portfolio-grid > .minimal-card--wide {
+    grid-column: span 5;
+}
+
 .portfolio-home .portfolio-grid > .minimal-card:hover {
     border-color: var(--color-border-strong);
     box-shadow: var(--portfolio-shadow);
@@ -3323,7 +3327,8 @@ body {
 
     .portfolio-home .portfolio-grid > .minimal-card,
     .portfolio-home .portfolio-grid > .minimal-card:nth-child(1),
-    .portfolio-home .portfolio-grid > .minimal-card:nth-child(2) {
+    .portfolio-home .portfolio-grid > .minimal-card:nth-child(2),
+    .portfolio-home .portfolio-grid > .minimal-card--wide {
         grid-column: span 3;
     }
 
@@ -3370,7 +3375,8 @@ body {
 
     .portfolio-home .portfolio-grid > .minimal-card,
     .portfolio-home .portfolio-grid > .minimal-card:nth-child(1),
-    .portfolio-home .portfolio-grid > .minimal-card:nth-child(2) {
+    .portfolio-home .portfolio-grid > .minimal-card:nth-child(2),
+    .portfolio-home .portfolio-grid > .minimal-card--wide {
         grid-column: 1;
     }
 
