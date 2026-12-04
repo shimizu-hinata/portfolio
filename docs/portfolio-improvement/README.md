@@ -73,7 +73,7 @@
 
 ### T1-1 — 作品資料と実装根拠の照合を完了する（進行中・P0）
 
-**対象:** Algomate Colony、Bomb Crash、FingerDojo、Kaomoji Clash、Kaomoji Clash / Reloaded、および作品一覧にある技術検証・小作品。  
+**対象:** Algomate Colony、Bomb Crash、FingerDojo、Kaomoji Clash、および作品一覧にある技術検証・小作品。
 **作業:** 公開リンク先のREADME・ソース・設定・スクリーンショット・動画を確認し、各説明の根拠、担当範囲、作品状態を内部調査記録に対応付ける。コードから読み取った構造と、本人が意図した設計判断を区別する。  
 **完了条件:** 掲載候補の主張、根拠の場所、未確認事項が作品ごとに一覧化される。ソースにアクセスできない場合もその事実を記録し、裏付けのない説明は採用しない。  
 **進捗:** 主要5作品のREADME・仕様／実装状況資料に加え、ページから参照されている主要コード経路を静的に照合し、責務・依存・コード候補・画像候補・未確認事項を [technical-findings.md](technical-findings.md) に記録した。調査時点の外部リポジトリHEAD SHAも記録した。全ソース監査、Unity実行・ビルド・テスト、本人の担当・意図確認は未実施。  
@@ -101,7 +101,7 @@
 
 ### T6-1 — 情報設計に沿ってサイトを実装する（P2）
 
-**進捗:** トップ、Algomate Colony、Bomb Crash、FingerDojo、Kaomoji Clash、Kaomoji Clash / Reloadedのページを更新。既存のURLと静的構成を維持し、非代表カテゴリの初期非表示、フィルター表示、プロジェクト間リンク、ソース参照の固定コミット化を調整。  
+**進捗:** トップ、Algomate Colony、Bomb Crash、FingerDojo、Kaomoji Clash、ねずみとり、AbsoluteColor、SwordSlicerのページを更新。Reloadedは制作を終了する意向を受けて掲載を取り下げた。
 **完了条件:** 既存構成と既存差分を踏まえて変更し、PC・スマートフォン双方で意図した表示・操作になる。全ページの情報・担当範囲・リンク・共通表記レビューも完了する。
 
 ### T7-1 — 品質検証と残課題整理を行う（P2）

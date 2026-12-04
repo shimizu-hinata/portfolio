@@ -16,6 +16,7 @@
 </head>
 
 <body class="is-preload kaomoji-detail">
+	<a class="skip-link" href="#main">本文へスキップ</a>
 
 	<!-- Wrapper -->
 	<div id="wrapper">
@@ -63,6 +64,10 @@
 								rel="noopener noreferrer">ソースコードを見る</a></li>
 					</ul>
 				</section>
+				<nav class="project-reader-paths" aria-label="この作品の見方">
+					<a class="project-reader-path" href="#gameplay"><strong>まずはゲームを知る</strong><span>紹介動画と実際のプレイ画面から、遊び方をつかむ。</span></a>
+					<a class="project-reader-path" href="#build-system"><strong>仕組みを深掘りする</strong><span>パーツの選択がステータスに反映される流れを見る。</span></a>
+				</nav>
 				<details class="project-navigation">
 					<summary>このページ内を移動</summary>
 					<nav class="project-toc" aria-label="作品ページの目次">
@@ -359,7 +364,7 @@ UpgradedStatus.speed += UpgradedStatus.speed * GetTotalParamByType(StatusType.Sp
 									<li><strong>速度上昇の重複起動：</strong>壁に当たるたびに速度上昇のコルーチンを起動しているので、連続で当たると、先に終わった効果が後の効果を早く打ち切る可能性があります。実際に起きるかは測っていません。</li>
 									<li><strong>ヒットストップの重なり：</strong>連続して発生すると、<code>timeScale</code>が早く元に戻る可能性があります。</li>
 									<li><strong>毎フレームのUI更新：</strong><code>Combo.Update</code>が毎フレームUIに値を渡しています。値が変わったときだけ通知するほうが無駄がありません。</li>
-									<li><strong>連携の仕組み：</strong>クラス間の連携はシングルトンと参照が中心で、イベントやオブジェクトプールは使っていません。続編のReloadedでは、サービスロケータとインターフェースで整理し直しています。</li>
+									<li><strong>連携の仕組み：</strong>クラス間の連携はシングルトンと参照が中心で、イベントやオブジェクトプールは使っていません。</li>
 								</ul>
 							</div>
 						</details>

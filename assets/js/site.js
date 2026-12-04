@@ -32,6 +32,21 @@
 		window.addEventListener('beforeunload', scrollToTop);
 	}
 
+	function initializeManualNavigation() {
+		function openSelectedManual() {
+			var target = getHashTarget();
+			if (target && target.matches('details.manual-section')) {
+				var sections = document.querySelectorAll('details.manual-section');
+				for (var index = 0; index < sections.length; index++) {
+					sections[index].open = sections[index] === target;
+				}
+			}
+		}
+
+		window.addEventListener('hashchange', openSelectedManual);
+		openSelectedManual();
+	}
+
 	function getDriveFileId(url) {
 		var match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
 		return match ? match[1] : '';
@@ -59,11 +74,12 @@
 		return !!player.closest('.mini-work-card');
 	}
 
-	function createIframe(url) {
+	function createIframe(url, title) {
 		var frame = document.createElement('iframe');
 		frame.src = url;
-		frame.title = '作品紹介動画';
-		frame.allow = 'autoplay; fullscreen';
+		frame.title = title || '作品紹介動画';
+		frame.referrerPolicy = 'strict-origin-when-cross-origin';
+		frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 		frame.allowFullscreen = true;
 		frame.loading = 'lazy';
 		return frame;
@@ -118,7 +134,7 @@
 		video.addEventListener('error', function () {
 			container.classList.remove('is-custom-video', 'is-playing', 'is-portrait-video');
 			container.textContent = '';
-			container.appendChild(createIframe(previewUrl));
+			container.appendChild(createIframe(previewUrl, container.getAttribute('data-video-title')));
 		}, { once: true });
 	}
 
@@ -133,7 +149,7 @@
 
 			if (youTubeUrl) {
 				player.textContent = '';
-				player.appendChild(createIframe(youTubeUrl));
+				player.appendChild(createIframe(youTubeUrl, player.getAttribute('data-video-title')));
 				continue;
 			}
 
@@ -145,7 +161,7 @@
 
 			if (previewUrl) {
 				player.textContent = '';
-				player.appendChild(createIframe(previewUrl));
+				player.appendChild(createIframe(previewUrl, player.getAttribute('data-video-title')));
 				continue;
 			}
 
@@ -269,9 +285,9 @@
 		[
 			['Kaomoji Clash', 'kaomoji.html'],
 			['Bomb Crash', 'bombcrash.html'],
+			['ねずみとり / MouseTrap', 'nezumitori.html'],
 			['Algomate Colony', 'algomate.html'],
 			['指道場（FingerDojo）', 'fingerdojo.html'],
-			['Kaomoji Clash / Reloaded', 'kaomoji-reloaded.html'],
 			['AbsoluteColor', 'absolutecolor.html'],
 			['超回転！ぶーめらんブレード', 'swordslicer.html']
 		].forEach(function (project) {
@@ -501,6 +517,7 @@
 	}
 
 	initializeScrollPosition();
+	initializeManualNavigation();
 	initializeSiteNavigation();
 	initializeThemeSwitcher();
 	hydrateVideoPlayers();

@@ -11,6 +11,7 @@
 </head>
 
 <body class="is-preload">
+	<a class="skip-link" href="#main">本文へスキップ</a>
 
 	<div id="wrapper">
 		<div id="main">
@@ -25,21 +26,23 @@
 					</div>
 				</header>
 
-				<details class="project-navigation" open>
-					<summary>ゲームを選ぶ</summary>
-					<nav class="project-toc" aria-label="マニュアルの目次">
-					<a href="#kaomoji">Kaomoji Clash</a>
-					<a href="#reloaded">Kaomoji Clash / Reloaded</a>
-					<a href="#bombcrash">Bomb Crash</a>
-					<a href="#fingerdojo">指道場</a>
-					<a href="#algomate">Algomate Colony</a>
-					<a href="#absolutecolor">AbsoluteColor</a>
-					<a href="#swordslicer">SwordSlicer</a>
-					</nav>
-				</details>
+				<nav class="manual-picker" aria-label="ゲーム別マニュアル">
+					<h2>どのゲームの操作方法ですか？</h2>
+					<p>ゲームを選ぶと、その作品の説明だけを開けます。ねずみとりの操作は作品ページで確認できます。</p>
+					<div class="manual-picker-grid">
+						<a class="manual-picker-card" href="#kaomoji"><strong>Kaomoji Clash</strong><span>顔文字をドラッグして敵にぶつける。Android・Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="#bombcrash"><strong>Bomb Crash</strong><span>凍結爆弾で敵を迎撃する。Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="#fingerdojo"><strong>指道場 / FingerDojo</strong><span>指撃・カウンター・休息を使う試作ゲーム。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="#algomate"><strong>Algomate Colony</strong><span>ロボットにコマンドを入力して資源を集める。Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="#absolutecolor"><strong>AbsoluteColor</strong><span>RGBスライダーでお題の色を再現する。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="#swordslicer"><strong>超回転！ぶーめらんブレード</strong><span>剣をドラッグして投げ、敵を迎撃する。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
+						<a class="manual-picker-card" href="nezumitori.html#controls"><strong>ねずみとり / MouseTrap</strong><span>WASDで移動し、E / Spaceで調べる。デモの操作案内。</span><span class="manual-picker-action">操作を見る →</span></a>
+					</div>
+				</nav>
 
-				<section class="manual-section" id="kaomoji">
-					<h2>Kaomoji Clash</h2>
+				<details class="manual-section" id="kaomoji">
+					<summary><h2>Kaomoji Clash</h2><span>顔文字を引っ張って発射し、敵にぶつけて倒すWave制のゲーム。</span></summary>
+					<div class="manual-game-content">
 					<p>顔文字を引っ張って発射し、敵にぶつけて倒すWave制のゲームです。</p>
 					<h3>操作</h3>
 					<ul>
@@ -54,26 +57,12 @@
 						<li><a href="https://drive.google.com/file/d/1BHumg28tov_kHwYOUsf6FRPFnXxUhrHB/view?usp=drive_link" class="button" target="_blank" rel="noopener noreferrer">実行ファイル（.exe）</a></li>
 						<li><a href="kaomoji.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
-				<section class="manual-section" id="reloaded">
-					<h2>Kaomoji Clash / Reloaded</h2>
-					<p>制作中の作品です。顔文字をドラッグして発射し、敵との衝突でダメージを与えます。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>顔文字をドラッグして離すと発射します。引いた距離が発射の強さに反映されます。</li>
-						<li>レベルアップしたときは、表示されたアリーナオブジェクトから選んで強化します。</li>
-						<li>入力はマウスです（Input System）。</li>
-					</ul>
-					<h3>入手</h3>
-					<p>制作中のため、実行ファイルはありません。</p>
-					<ul class="actions download-actions">
-						<li><a href="kaomoji-reloaded.html" class="button">作品ページ</a></li>
-					</ul>
-				</section>
-
-				<section class="manual-section" id="bombcrash">
-					<h2>Bomb Crash</h2>
+				<details class="manual-section" id="bombcrash">
+					<summary><h2>Bomb Crash</h2><span>凍結爆弾で敵を迎撃する2Dアクション。</span></summary>
+					<div class="manual-game-content">
 					<p>凍結爆弾の着弾位置を調整して、爆発までのカウントダウンがある敵を倒す2Dアクションです。時間内に倒せないと敵が爆発し、ゲームオーバーになります。</p>
 					<h3>操作</h3>
 					<ul>
@@ -95,10 +84,12 @@
 						<li><a href="https://drive.google.com/file/d/1i8zCdus-vOQ-KaE83p5uE_9-xqK1dx_b/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">実行ファイルをダウンロード</a></li>
 						<li><a href="bombcrash.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
-				<section class="manual-section" id="fingerdojo">
-					<h2>指道場</h2>
+				<details class="manual-section" id="fingerdojo">
+					<summary><h2>指道場</h2><span>指撃・カウンター・休息を選んで戦う試作ゲーム。</span></summary>
+					<div class="manual-game-content">
 					<p>手のキャラクター同士が戦う、タイミング入力型の1対1バトルです。現在は試作段階です。</p>
 					<h3>操作</h3>
 					<ul>
@@ -112,10 +103,12 @@
 					<ul class="actions download-actions">
 						<li><a href="fingerdojo.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
-				<section class="manual-section" id="algomate">
-					<h2>Algomate Colony</h2>
+				<details class="manual-section" id="algomate">
+					<summary><h2>Algomate Colony</h2><span>ロボットにコマンドを入力し、資源採集・運搬を指示する。</span></summary>
+					<div class="manual-game-content">
 					<p>ロボット「アルゴメイト」にコマンドを入力して、資源の採集と運搬を指示するシミュレーションです。キャラクターを直接動かすのではなく、作業の順序を組み立てます。</p>
 					<h3>操作</h3>
 					<ul>
@@ -139,10 +132,12 @@ Deposit(rock, 30);</code></pre>
 						<li><a href="https://drive.google.com/file/d/1rnjmrkqYXmTL-8J5vs-NfJi5iNY57M8A/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">実行ファイルをダウンロード</a></li>
 						<li><a href="algomate.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
-				<section class="manual-section" id="absolutecolor">
-					<h2>AbsoluteColor</h2>
+				<details class="manual-section" id="absolutecolor">
+					<summary><h2>AbsoluteColor</h2><span>RGBスライダーでお題の色を再現する。</span></summary>
+					<div class="manual-game-content">
 					<p>お題の色を、RGBスライダーで再現する全5ラウンドの色合わせゲームです。</p>
 					<h3>操作</h3>
 					<ul>
@@ -156,10 +151,12 @@ Deposit(rock, 30);</code></pre>
 					<ul class="actions download-actions">
 						<li><a href="absolutecolor.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
-				<section class="manual-section" id="swordslicer">
-					<h2>SwordSlicer</h2>
+				<details class="manual-section" id="swordslicer">
+					<summary><h2>超回転！ぶーめらんブレード</h2><span>剣を回転させて投げ、敵から防衛ラインを守る。</span></summary>
+					<div class="manual-game-content">
 					<p>剣を回転させて投げ、迫る敵から防衛ラインを守る2Dサバイバルアクションです。</p>
 					<h3>操作</h3>
 					<ul>
@@ -173,7 +170,8 @@ Deposit(rock, 30);</code></pre>
 					<ul class="actions download-actions">
 						<li><a href="swordslicer.html" class="button">作品ページ</a></li>
 					</ul>
-				</section>
+					</div>
+				</details>
 
 				<footer>
 					<ul class="stats">
