@@ -5140,6 +5140,600 @@ a:hover .home-card-link span {
     content: "−";
 }
 
+/* PROJECT READER PATHS - IMPROVED BUTTON STYLE */
+.project-reader-paths {
+    display: grid;
+    gap: 1rem;
+    margin: 2em 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-reader-path {
+    background: linear-gradient(135deg, var(--portfolio-surface) 0%, var(--portfolio-surface-tint) 100%);
+    border: 1.5px solid var(--portfolio-accent-strong);
+    border-radius: var(--portfolio-radius);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    min-height: 100px;
+    justify-content: center;
+}
+
+.project-reader-path:hover {
+    border-color: var(--portfolio-accent-strong);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    background: var(--portfolio-surface-tint);
+}
+
+.project-reader-path:focus-visible {
+    outline: 2px solid var(--portfolio-accent-strong);
+    outline-offset: 3px;
+}
+
+.project-reader-path strong {
+    display: block;
+    font-size: 1.1em;
+    color: var(--portfolio-accent-strong);
+    margin-bottom: 0.5em;
+    letter-spacing: 0.05em;
+    font-weight: 800;
+}
+
+.project-reader-path span {
+    display: block;
+    font-size: 0.9em;
+    color: var(--portfolio-muted);
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 736px) {
+    .project-reader-paths {
+        grid-template-columns: 1fr;
+    }
+
+    .project-reader-path {
+        padding: 1.25em;
+        min-height: auto;
+    }
+
+    .project-reader-path strong {
+        font-size: 1em;
+    }
+
+    .project-reader-path span {
+        font-size: 0.85em;
+    }
+}
+
+/* DOWNLOAD PANEL - ENHANCED DESIGN */
+.download-panel {
+    background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--portfolio-surface) 100%);
+    border: 2px solid var(--portfolio-accent-strong);
+    border-radius: var(--portfolio-radius);
+    padding: 2em;
+    margin: 2em 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.download-panel h2 {
+    color: var(--portfolio-accent-strong);
+    font-size: 1.3em;
+    margin-bottom: 1.2em;
+    letter-spacing: 0.05em;
+}
+
+.download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin-bottom: 1.2em;
+}
+
+.download-actions li {
+    padding: 0;
+    list-style: none;
+}
+
+.download-actions .button {
+    background: var(--portfolio-accent-strong);
+    border: none;
+    color: var(--color-surface) !important;
+    min-height: 48px;
+    padding: 1em 1.5em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: var(--portfolio-radius);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.download-actions .button:hover {
+    background: var(--portfolio-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.download-actions .button.primary {
+    background: var(--portfolio-accent-strong);
+}
+
+.download-note {
+    color: var(--portfolio-muted);
+    font-size: 0.85em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.download-note strong {
+    color: var(--portfolio-accent-strong);
+    font-weight: 700;
+}
+
+@media screen and (max-width: 736px) {
+    .download-panel {
+        padding: 1.5em;
+    }
+
+    .download-panel h2 {
+        font-size: 1.1em;
+    }
+
+    .download-actions {
+        gap: 0.75em;
+    }
+
+    .download-actions .button {
+        min-height: 44px;
+        padding: 0.75em 1.25em;
+        font-size: 0.9em;
+    }
+}
+
+/* PLAY & DOWNLOAD CONTAINER */
+.play-download-container {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.5rem 0;
+}
+
+.play-section,
+.guides-section {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    padding: 1.25rem;
+}
+
+.play-section h3,
+.guides-section h3 {
+    color: var(--portfolio-accent-strong);
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.play-section p,
+.guides-section p {
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+.play-section .download-actions,
+.guides-section .download-actions {
+    margin: 0;
+    gap: 0.5rem;
+}
+
+.play-section .download-actions li,
+.guides-section .download-actions li {
+    width: 100%;
+}
+
+.play-section .download-actions .button,
+.guides-section .download-actions .button {
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+}
+
+.download-info {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--portfolio-border);
+}
+
+@media screen and (max-width: 736px) {
+    .play-download-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ALGOMATE PAGE DESIGN ENHANCEMENTS */
+.project-header {
+    scroll-margin-top: 1.5rem;
+}
+
+.algomate-overview-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.algomate-overview-grid article {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-accent-soft);
+    border-left: 4px solid var(--portfolio-accent-strong);
+    border-radius: var(--portfolio-radius);
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.algomate-overview-grid article:hover {
+    border-color: var(--portfolio-accent-strong);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.algomate-overview-grid h4 {
+    color: var(--portfolio-accent-strong);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+}
+
+.algomate-overview-grid p {
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* SCREENSHOTS AND FEATURE CARDS ENHANCEMENT */
+.algomate-screenshot-feature {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1.2fr 0.8fr;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.algomate-screenshot-card {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.algomate-screenshot-card img {
+    border-radius: var(--portfolio-radius);
+    margin-bottom: 0.75rem;
+    max-height: 25rem;
+    object-fit: contain;
+}
+
+.algomate-screenshot-card figcaption {
+    color: var(--portfolio-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.algomate-screenshot-card figcaption strong {
+    color: var(--portfolio-accent-strong);
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+/* COMMAND GRID ENHANCEMENT */
+.algomate-command-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.5rem 0;
+}
+
+.algomate-command-grid > .algomate-screenshot-card:last-child {
+    grid-column: 1 / -1;
+}
+
+.algomate-command-grid figcaption {
+    color: var(--portfolio-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* TUTORIAL SECTION */
+.algomate-tutorial-feature {
+    display: block;
+    margin: 1.5rem 0;
+}
+
+.algomate-tutorial-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.algomate-tutorial-visual {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.algomate-tutorial-visual img {
+    border-radius: var(--portfolio-radius);
+    height: 20rem;
+    max-height: 55vh;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.algomate-tutorial-visual figcaption {
+    color: var(--portfolio-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.algomate-tutorial-visual figcaption strong {
+    color: var(--portfolio-accent-strong);
+    display: block;
+    font-size: 0.9em;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+/* DESIGN FLOW SECTION */
+.design-flow-card {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.design-flow-card:hover {
+    border-color: var(--portfolio-accent-strong);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.design-flow-card h4 {
+    color: var(--portfolio-accent-strong);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.design-flow-card p {
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+/* DOCUMENTATION LINKS */
+.algomate-doc-links {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.5rem 0;
+}
+
+.algomate-doc-links li {
+    list-style: none;
+}
+
+.algomate-doc-links a {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-left: 3px solid var(--portfolio-accent-strong);
+    border-radius: var(--portfolio-radius);
+    color: var(--portfolio-accent-strong);
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.algomate-doc-links a:hover {
+    background: var(--portfolio-accent-strong);
+    color: var(--color-surface) !important;
+    transform: translateX(4px);
+}
+
+.algomate-doc-links a:focus-visible {
+    outline: 2px solid var(--portfolio-accent-strong);
+    outline-offset: 2px;
+}
+
+/* SECTION STYLING */
+#implementation {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+#implementation h3 {
+    color: var(--portfolio-accent-strong);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+#implementation h4 {
+    color: var(--portfolio-text);
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+#implementation p {
+    color: var(--portfolio-muted);
+    line-height: 1.65;
+}
+
+/* TECHNICAL DEEP DIVE */
+.tech-deep-dive {
+    margin-top: 2rem;
+}
+
+.tech-deep-dive > h2,
+.tech-deep-dive > h3 {
+    color: var(--portfolio-accent-strong);
+    margin-bottom: 1rem;
+}
+
+.implementation-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.5rem 0;
+}
+
+.implementation-grid article {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    padding: 1.25rem;
+}
+
+.implementation-grid h4 {
+    color: var(--portfolio-accent-strong);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.implementation-grid p {
+    color: var(--portfolio-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.implementation-grid a {
+    color: var(--portfolio-accent-strong);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.implementation-grid a:hover {
+    text-decoration: underline;
+}
+
+/* TECH CODE STYLING */
+.tech-code {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+}
+
+.tech-code figcaption {
+    color: var(--portfolio-accent-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.tech-code pre {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    overflow-x: auto;
+    padding: 1rem;
+}
+
+.tech-code code {
+    color: var(--color-code-text);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* FOOTER SECTION */
+footer {
+    background: var(--portfolio-surface);
+    border-top: 1px solid var(--portfolio-border);
+    border-radius: 0;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+footer .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+    list-style: none;
+}
+
+footer .stats li {
+    background: var(--portfolio-surface-tint);
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius);
+    color: var(--portfolio-accent-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+}
+
+@media screen and (max-width: 736px) {
+    .algomate-overview-grid,
+    .algomate-command-grid,
+    .algomate-tutorial-grid,
+    .algomate-doc-links {
+        grid-template-columns: 1fr;
+    }
+
+    .algomate-command-grid > .algomate-screenshot-card:last-child {
+        grid-column: auto;
+    }
+
+    .algomate-screenshot-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .implementation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #implementation {
+        padding: 1rem;
+    }
+
+    .algomate-tutorial-visual img {
+        height: 16rem;
+    }
+}
+
 .manual-section > summary:focus-visible {
     outline: 3px solid var(--color-focus-ring);
     outline-offset: -3px;
