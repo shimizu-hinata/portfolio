@@ -5693,13 +5693,15 @@ footer .stats {
     gap: 1rem;
     justify-content: flex-start;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 footer .stats li {
-    background: var(--portfolio-surface-tint);
+    background: transparent;
     border: 1px solid var(--portfolio-border);
     border-radius: var(--portfolio-radius);
-    color: var(--portfolio-accent-strong);
+    color: var(--portfolio-text);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.4rem 0.8rem;
