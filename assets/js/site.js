@@ -1,527 +1,62 @@
-/* Portfolio-specific behavior. Keep page content declarative through data-* attributes. */
-(function () {
-	'use strict';
-
-	function getHashTarget() {
-		var id = decodeURIComponent(window.location.hash.slice(1));
-		return id ? document.getElementById(id) : null;
-	}
-
-	function scrollToTop() {
-		var target = getHashTarget();
-		if (target) {
-			target.scrollIntoView();
-			return;
-		}
-		window.scrollTo(0, 0);
-		document.documentElement.scrollTop = 0;
-		document.body.scrollTop = 0;
-	}
-
-	function initializeScrollPosition() {
-		if ('scrollRestoration' in window.history) {
-			window.history.scrollRestoration = 'manual';
-		}
-
-		document.addEventListener('DOMContentLoaded', scrollToTop);
-		window.addEventListener('load', scrollToTop);
-		window.addEventListener('pageshow', function () {
-			scrollToTop();
-			window.requestAnimationFrame(scrollToTop);
-		});
-		window.addEventListener('beforeunload', scrollToTop);
-	}
-
-	function initializeManualNavigation() {
-		function openSelectedManual() {
-			var target = getHashTarget();
-			if (target && target.matches('details.manual-section')) {
-				var sections = document.querySelectorAll('details.manual-section');
-				for (var index = 0; index < sections.length; index++) {
-					sections[index].open = sections[index] === target;
-				}
-			}
-		}
-
-		window.addEventListener('hashchange', openSelectedManual);
-		openSelectedManual();
-	}
-
-	function getDriveFileId(url) {
-		var match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-		return match ? match[1] : '';
-	}
-
-	function getDrivePreviewUrl(url) {
-		var fileId = getDriveFileId(url);
-		if (!fileId) return '';
-		return 'https://drive.google.com/file/d/' + fileId + '/preview';
-	}
-
-	function getDriveDirectVideoUrl(url) {
-		var fileId = getDriveFileId(url);
-		if (!fileId) return '';
-		return 'https://drive.google.com/uc?export=download&id=' + fileId;
-	}
-
-	function getYouTubeEmbedUrl(url) {
-		var match = url.match(/(?:youtube\.com\/(?:embed\/|watch\?(?:.*&)?v=)|youtu\.be\/)([\w-]{11})/i);
-		return match ? 'https://www.youtube.com/embed/' + match[1] : '';
-	}
-
-	function shouldPreferNativeVideo(player) {
-		if (player.getAttribute('data-video-mode') === 'native') return true;
-		return !!player.closest('.mini-work-card');
-	}
-
-	function createIframe(url, title) {
-		var frame = document.createElement('iframe');
-		frame.src = url;
-		frame.title = title || '作品紹介動画';
-		frame.referrerPolicy = 'strict-origin-when-cross-origin';
-		frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-		frame.allowFullscreen = true;
-		frame.loading = 'lazy';
-		return frame;
-	}
-
-	function createVideoPlayer(container, url) {
-		var video = document.createElement('video');
-		var toggle = document.createElement('button');
-
-		video.src = url;
-		video.playsInline = true;
-		video.preload = 'metadata';
-		video.setAttribute('playsinline', '');
-
-		toggle.type = 'button';
-		toggle.className = 'video-play-toggle';
-		toggle.setAttribute('aria-label', '動画を再生');
-		toggle.innerHTML = '<span aria-hidden="true"></span>';
-
-		function updatePlaybackState() {
-			var isPlaying = !video.paused && !video.ended;
-			container.classList.toggle('is-playing', isPlaying);
-			toggle.setAttribute('aria-label', isPlaying ? '動画を一時停止' : '動画を再生');
-		}
-
-		function togglePlayback() {
-			if (video.paused || video.ended) {
-				video.play();
-				return;
-			}
-			video.pause();
-		}
-
-		video.addEventListener('loadedmetadata', function () {
-			container.classList.toggle('is-portrait-video', video.videoHeight > video.videoWidth);
-		});
-		video.addEventListener('play', updatePlaybackState);
-		video.addEventListener('pause', updatePlaybackState);
-		video.addEventListener('ended', updatePlaybackState);
-		video.addEventListener('click', togglePlayback);
-		toggle.addEventListener('click', togglePlayback);
-
-		container.classList.add('is-custom-video');
-		container.appendChild(video);
-		container.appendChild(toggle);
-		return video;
-	}
-
-	function createDriveVideoWithIframeFallback(container, directUrl, previewUrl) {
-		var video = createVideoPlayer(container, directUrl);
-
-		video.addEventListener('error', function () {
-			container.classList.remove('is-custom-video', 'is-playing', 'is-portrait-video');
-			container.textContent = '';
-			container.appendChild(createIframe(previewUrl, container.getAttribute('data-video-title')));
-		}, { once: true });
-	}
-
-	function hydrateVideoPlayers() {
-		var players = document.querySelectorAll('.js-video-player[data-video-url]');
-		for (var index = 0; index < players.length; index++) {
-			var player = players[index];
-			var url = (player.getAttribute('data-video-url') || '').trim();
-			var previewUrl = getDrivePreviewUrl(url);
-			var directDriveUrl = getDriveDirectVideoUrl(url);
-			var youTubeUrl = getYouTubeEmbedUrl(url);
-
-			if (youTubeUrl) {
-				player.textContent = '';
-				player.appendChild(createIframe(youTubeUrl, player.getAttribute('data-video-title')));
-				continue;
-			}
-
-			if (previewUrl && shouldPreferNativeVideo(player) && directDriveUrl) {
-				player.textContent = '';
-				createDriveVideoWithIframeFallback(player, directDriveUrl, previewUrl);
-				continue;
-			}
-
-			if (previewUrl) {
-				player.textContent = '';
-				player.appendChild(createIframe(previewUrl, player.getAttribute('data-video-title')));
-				continue;
-			}
-
-			if (/\.(mp4|webm|ogg)(\?|#|$)/i.test(url)) {
-				player.textContent = '';
-				createVideoPlayer(player, url);
-			}
-		}
-	}
-
-	function initializeStoryToggles() {
-		document.addEventListener('click', function (event) {
-			var button = event.target.closest('.js-story-toggle');
-			if (!button) return;
-
-			var section = button.closest('section');
-			var content = section && section.querySelector('.js-story-content');
-			if (!content) return;
-
-			var isExpanded = button.getAttribute('aria-expanded') === 'true';
-			content.hidden = isExpanded;
-			button.setAttribute('aria-expanded', String(!isExpanded));
-			button.textContent = isExpanded ? 'ストーリーを表示' : 'ストーリーを閉じる';
-		});
-	}
-
-	function initializeSiteNavigation() {
-		var shell = document.createElement('div');
-		var toggle = document.createElement('button');
-		var backdrop = document.createElement('button');
-		var panel = document.createElement('div');
-		var panelHeader = document.createElement('div');
-		var title = document.createElement('h2');
-		var closeButton = document.createElement('button');
-		var navigation = document.createElement('nav');
-		var pageNavigationGroup = document.createElement('section');
-		var pageNavigationLabel = document.createElement('p');
-		var primaryLinks = document.createElement('ul');
-		var projects = document.createElement('details');
-		var projectsSummary = document.createElement('summary');
-		var projectLinks = document.createElement('ul');
-		var projectToc = document.querySelector('.project-toc');
-		var wrapper = document.getElementById('wrapper');
-		var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-		var closeTimer;
-		var isClosing = false;
-		var shouldRestoreFocus = false;
-
-		shell.className = 'site-menu-shell';
-		toggle.type = 'button';
-		toggle.className = 'site-menu-toggle';
-		toggle.setAttribute('aria-controls', 'site-menu-panel');
-		toggle.setAttribute('aria-expanded', 'false');
-		toggle.setAttribute('aria-haspopup', 'dialog');
-		toggle.setAttribute('aria-label', 'メニューを開く');
-		toggle.innerHTML = '<span class="site-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>';
-
-		backdrop.type = 'button';
-		backdrop.className = 'site-menu-backdrop';
-		backdrop.setAttribute('aria-label', 'メニューを閉じる');
-		backdrop.setAttribute('aria-hidden', 'true');
-		backdrop.inert = true;
-
-		panel.id = 'site-menu-panel';
-		panel.className = 'site-menu-panel';
-		panel.setAttribute('role', 'dialog');
-		panel.setAttribute('aria-modal', 'true');
-		panel.setAttribute('aria-labelledby', 'site-menu-title');
-		panel.setAttribute('tabindex', '-1');
-		panel.setAttribute('aria-hidden', 'true');
-		panel.inert = true;
-
-		panelHeader.className = 'site-menu-header';
-		title.id = 'site-menu-title';
-		title.textContent = 'ページを移動';
-		closeButton.type = 'button';
-		closeButton.className = 'site-menu-close';
-		closeButton.setAttribute('aria-label', 'メニューを閉じる');
-		closeButton.innerHTML = '<span class="site-menu-close-icon" aria-hidden="true"></span>';
-		panelHeader.appendChild(title);
-		panelHeader.appendChild(closeButton);
-
-		navigation.setAttribute('aria-label', 'サイト内ナビゲーション');
-		pageNavigationGroup.className = 'site-menu-page-navigation';
-		pageNavigationLabel.className = 'site-menu-section-label';
-		pageNavigationLabel.textContent = 'このページ';
-		primaryLinks.className = 'site-menu-links';
-		projects.className = 'site-menu-projects';
-		projectsSummary.textContent = '他の作品へ移動';
-		projectLinks.className = 'site-menu-links';
-
-		function createLink(label, href, list) {
-			var item = document.createElement('li');
-			var link = document.createElement('a');
-			link.href = href;
-			link.textContent = label;
-			if (href.split('#')[0] === currentPage) {
-				link.setAttribute('aria-current', 'page');
-			}
-			item.appendChild(link);
-			list.appendChild(item);
-		}
-
-		if (projectToc) {
-			var pageNavigation = projectToc.cloneNode(true);
-			pageNavigation.className = 'site-menu-page-toc';
-			pageNavigation.setAttribute('aria-label', 'このページ内の目次');
-			pageNavigation.removeAttribute('id');
-			pageNavigation.querySelectorAll('[id]').forEach(function (element) {
-				element.removeAttribute('id');
-			});
-			pageNavigationGroup.appendChild(pageNavigationLabel);
-			pageNavigationGroup.appendChild(pageNavigation);
-			navigation.appendChild(pageNavigationGroup);
-		}
-
-		createLink('トップページ', 'index.html', primaryLinks);
-		createLink('主要作品', 'index.html#projects', primaryLinks);
-		createLink('作品の実装例', 'index.html#implementation-examples', primaryLinks);
-		createLink('簡易マニュアル', 'manual.html', primaryLinks);
-		[
-			['Kaomoji Clash', 'kaomoji.html'],
-			['Bomb Crash', 'bombcrash.html'],
-			['ねずみとり / MouseTrap', 'nezumitori.html'],
-			['Algomate Colony', 'algomate.html'],
-			['指道場（FingerDojo）', 'fingerdojo.html'],
-			['AbsoluteColor', 'absolutecolor.html'],
-			['超回転！ぶーめらんブレード', 'swordslicer.html']
-		].forEach(function (project) {
-			createLink(project[0], project[1], projectLinks);
-		});
-
-		projects.appendChild(projectsSummary);
-		projects.appendChild(projectLinks);
-		navigation.appendChild(primaryLinks);
-		navigation.appendChild(projects);
-		panel.appendChild(panelHeader);
-		panel.appendChild(navigation);
-		shell.appendChild(toggle);
-		shell.appendChild(backdrop);
-		shell.appendChild(panel);
-		document.body.appendChild(shell);
-
-		function finishClose(restoreFocus) {
-			window.clearTimeout(closeTimer);
-			panel.setAttribute('aria-hidden', 'true');
-			panel.inert = true;
-			backdrop.setAttribute('aria-hidden', 'true');
-			backdrop.inert = true;
-			toggle.hidden = false;
-			document.body.classList.remove('is-site-menu-open');
-			if (wrapper) {
-				wrapper.removeAttribute('aria-hidden');
-				wrapper.removeAttribute('inert');
-			}
-			isClosing = false;
-			shouldRestoreFocus = false;
-			if (restoreFocus) toggle.focus();
-		}
-
-		function closeMenu(restoreFocus) {
-			if (panel.inert || isClosing) return;
-			isClosing = true;
-			shouldRestoreFocus = restoreFocus;
-			panel.classList.remove('is-open');
-			backdrop.classList.remove('is-open');
-			toggle.setAttribute('aria-expanded', 'false');
-			toggle.setAttribute('aria-label', 'メニューを開く');
-			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-				finishClose(restoreFocus);
-				return;
-			}
-			closeTimer = window.setTimeout(function () {
-				finishClose(restoreFocus);
-			}, 360);
-		}
-
-		function openMenu() {
-			if (!panel.inert || isClosing) return;
-			window.clearTimeout(closeTimer);
-			isClosing = false;
-			toggle.hidden = true;
-			toggle.setAttribute('aria-expanded', 'true');
-			toggle.setAttribute('aria-label', 'メニューを閉じる');
-			panel.setAttribute('aria-hidden', 'false');
-			panel.inert = false;
-			backdrop.setAttribute('aria-hidden', 'false');
-			backdrop.inert = false;
-			document.body.classList.add('is-site-menu-open');
-			if (wrapper) {
-				wrapper.setAttribute('aria-hidden', 'true');
-				wrapper.setAttribute('inert', '');
-			}
-			void panel.offsetWidth;
-			void backdrop.offsetWidth;
-			panel.classList.add('is-open');
-			backdrop.classList.add('is-open');
-			closeButton.focus({ preventScroll: true });
-		}
-
-		toggle.addEventListener('click', function () {
-			if (panel.inert) {
-				openMenu();
-			} else {
-				closeMenu(true);
-			}
-		});
-		closeButton.addEventListener('click', function () {
-			closeMenu(true);
-		});
-		backdrop.addEventListener('click', function () {
-			closeMenu(true);
-		});
-		navigation.addEventListener('click', function (event) {
-			if (event.target.closest('a')) closeMenu(false);
-		});
-		panel.addEventListener('transitionend', function (event) {
-			if (isClosing && event.target === panel && event.propertyName === 'transform') {
-				finishClose(shouldRestoreFocus);
-			}
-		});
-		document.addEventListener('keydown', function (event) {
-			if (panel.inert || isClosing) return;
-			if (event.key === 'Escape') {
-				closeMenu(true);
-				return;
-			}
-			if (event.key !== 'Tab') return;
-
-			var focusable = Array.prototype.filter.call(
-				panel.querySelectorAll('button:not([disabled]), a[href], summary'),
-				function (element) {
-					return element.getClientRects().length > 0;
-				}
-			);
-			var first = focusable[0];
-			var last = focusable[focusable.length - 1];
-			if (event.shiftKey && document.activeElement === first) {
-				event.preventDefault();
-				last.focus();
-			} else if (!event.shiftKey && document.activeElement === last) {
-				event.preventDefault();
-				first.focus();
-			}
-		});
-	}
-
-	function initializeThemeSwitcher() {
-		var group = document.createElement('div');
-		group.className = 'theme-switch';
-		group.setAttribute('role', 'group');
-		group.setAttribute('aria-label', '表示テーマ');
-
-		[
-			{ theme: 'light', label: '☀テラコッタ' },
-			{ theme: 'dark', label: '☾ナイト' }
-		].forEach(function (option) {
-			var button = document.createElement('button');
-			button.type = 'button';
-			button.className = 'theme-switch-button';
-			button.setAttribute('data-theme-choice', option.theme);
-			button.textContent = option.label;
-			button.addEventListener('click', function () {
-				document.documentElement.setAttribute('data-theme', option.theme);
-				try {
-					window.localStorage.setItem('portfolio-theme', option.theme);
-				} catch (error) {
-					// Keep the current-page choice even when storage is unavailable.
-				}
-				updateThemeSwitcher(group, option.theme);
-			});
-			group.appendChild(button);
-		});
-
-		document.body.appendChild(group);
-		updateThemeSwitcher(group, document.documentElement.getAttribute('data-theme'));
-	}
-
-	function updateThemeSwitcher(group, theme) {
-		group.querySelectorAll('[data-theme-choice]').forEach(function (button) {
-			var isSelected = button.getAttribute('data-theme-choice') === theme;
-			button.setAttribute('aria-pressed', String(isSelected));
-			button.classList.toggle('is-selected', isSelected);
-		});
-	}
-
-	function showSelectedPost() {
-		var selectedPost = new URLSearchParams(window.location.search).get('post');
-		var posts = document.querySelectorAll('#main .post[data-post]');
-		if (!selectedPost || !posts.length) return;
-
-		var hasMatch = false;
-		for (var index = 0; index < posts.length; index++) {
-			var isSelected = posts[index].getAttribute('data-post') === selectedPost;
-			posts[index].hidden = !isSelected;
-			hasMatch = hasMatch || isSelected;
-		}
-
-		if (!hasMatch) posts[0].hidden = false;
-	}
-
-	function initializeReadingExperience() {
-		if (!('IntersectionObserver' in window)) return;
-
-		var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!prefersReducedMotion) {
-			var revealTargets = document.querySelectorAll(
-				'#main .portfolio-hero, #main .portfolio-section, #main .strengths-section, #main .post > header.project-header, #main .post > section, #main .design-flow-card, #main .design-flow-steps li, #main .implementation-grid article, #main .strength-card, #main .infographic-step'
-			);
-			var revealObserver = new IntersectionObserver(function (entries, observer) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					entry.target.classList.add('is-visible');
-					observer.unobserve(entry.target);
-				});
-			}, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
-			revealTargets.forEach(function (target, index) {
-				if (target.hidden || target.getBoundingClientRect().top < window.innerHeight * 0.88) return;
-				target.style.setProperty('--reveal-delay', (index % 4) * 70 + 'ms');
-				target.classList.add('portfolio-reveal-pending');
-				revealObserver.observe(target);
-			});
-		}
-
-		var toc = document.querySelector('.project-toc');
-		if (!toc) return;
-
-		var links = Array.from(document.querySelectorAll('.project-toc a[href^="#"], .site-menu-page-toc a[href^="#"]'));
-		var sections = Array.from(toc.querySelectorAll('a[href^="#"]')).map(function (link) {
-			return document.getElementById(decodeURIComponent(link.hash.slice(1)));
-		}).filter(Boolean);
-		if (!sections.length) return;
-
-		function updateCurrentSection() {
-			var current = null;
-			var marker = window.innerHeight * 0.3;
-			sections.forEach(function (section) {
-				if (section.getBoundingClientRect().top <= marker) current = section;
-			});
-			links.forEach(function (link) {
-				if (current && decodeURIComponent(link.hash.slice(1)) === current.id) {
-					link.setAttribute('aria-current', 'location');
-				} else {
-					link.removeAttribute('aria-current');
-				}
-			});
-		}
-
-		window.addEventListener('scroll', updateCurrentSection, { passive: true });
-		window.addEventListener('resize', updateCurrentSection, { passive: true });
-		updateCurrentSection();
-	}
-
-	initializeScrollPosition();
-	initializeManualNavigation();
-	initializeSiteNavigation();
-	initializeThemeSwitcher();
-	hydrateVideoPlayers();
-	initializeStoryToggles();
-	showSelectedPost();
-	initializeReadingExperience();
-})();
+const projects = [
+  { id: 'kaomoji-clash', gameplay: { youtube: '3Ye79Ocqmjk', caption: 'Kaomoji Clashのゲームプレイ' }, role: '企画・プログラミング', links: [{ label: 'Windows版を入手', url: 'https://drive.google.com/file/d/1BHumg28tov_kHwYOUsf6FRPFnXxUhrHB/view?usp=drive_link' }, { label: 'Android版を入手', url: 'https://drive.google.com/file/d/1-VPgL-ipMn2hWEqfSBidXNOh1_pamVB_/view?usp=drive_link' }, { label: 'GitHubソース', url: 'https://github.com/HinataPiyo/KaomojiClash/tree/c59192dfa0f5d0b7751e2c7e0dab796ae32ad868' }], title: 'Kaomoji Clash', kind: '個人制作', type: 'personal', genre: 'ビルドアクション', summary: '顔文字を組み立て、引っ張って射出。記号パーツの構成がキャラクターの性能にもつながるトップダウンアクション。', tech: ['Unity 6', 'C#', 'UI Toolkit', 'ScriptableObject'], image: 'kaomoji-clash/cover.png', alt: 'Kaomoji Clashの作品サムネイル', gallery: [{ image: 'kaomoji-clash/kaomoji-build.png', alt: '顔文字の目・口・装飾パーツを組み合わせるビルド画面' }, { image: 'kaomoji-clash/battle-map.png', alt: '戦闘ポイントを選び進行する画面' }, { image: 'kaomoji-clash/battle-impact.png', alt: '敵顔文字に衝突した場面' }, { image: 'kaomoji-clash/arena-object-placement.png', alt: 'アリーナオブジェクトを選んで設置する画面' }, { image: 'kaomoji-clash/arena-object-limit.png', alt: 'アリーナオブジェクト数が上限に達した画面' }, { image: 'kaomoji-clash/stage-clear.png', alt: 'ステージクリア後に報酬を確認する画面' }, { image: 'kaomoji-clash/region-level-01.png', alt: '文化圏レベル1の選択画面' }, { image: 'kaomoji-clash/region-level-05.png', alt: '文化圏レベル5の選択画面' }, { image: 'kaomoji-clash/pc-click-control.png', alt: 'PC版のクリック移動操作画面' }], goal: '記号を集めて顔文字を組み替え、より強い構成で次のWaveへ挑む。', origin: '顔文字のパーツ選択を見た目だけで終わらせず、性能と戦略へ結び付ける企画です。パーツ収集・組み替え・再挑戦をひとつのプレイループとして構成しています。', process: ['エリアと難易度を選ぶ', 'ドラッグして顔文字を射出し、Waveを攻略する', '報酬のパーツや経験値を得る', '部位構成を変えて次の戦闘へ進む'], reflection: '現行資料では、タグ集計処理の重複や、複数のコルーチンが同じ効果を扱う場合の停止タイミングなどを改善候補として整理しています。実機での性能計測や自動テストは未実施です。', scale: '個人制作', duration: '記録未確認', codeTitle: 'パーツのレベル値を合算する処理', code: 'public Params UpdateTotalPartsParameter(KaomojiPartData[] datas)\n{\n    m_params.speed = m_params.power = 0f;\n    m_params.guard = m_params.stamina = 0f;\n\n    foreach (var part in datas)\n    {\n        if (part == null || part.Data == null) continue;\n        int level = part.Data.levelDetail.Level;\n        m_params.speed += part.Data.speed.GetParameterByLevel(level);\n        m_params.power += part.Data.power.GetParameterByLevel(level);\n        m_params.guard += part.Data.guard.GetParameterByLevel(level);\n        m_params.stamina += part.Data.stamina.GetParameterByLevel(level);\n    }\n    return m_params;\n}', codeNote: 'D:/Unity/KaomojiClash/Assets/Scripts/Constants/CharacterStatus.cs の実装から抜粋。' },
+  { id: 'bomb-crash', listed: false, role: '企画・プログラミング・UI実装', links: [{ label: 'Windows版を入手', url: 'https://drive.google.com/file/d/1i8zCdus-vOQ-KaE83p5uE_9-xqK1dx_b/view?usp=drive_link' }, { label: 'GitHubソース', url: 'https://github.com/HinataPiyo/BombCrash/tree/e4fc3fe45371a4f4b6e214522991a8e64b4e50a5' }], title: 'Bomb Crash', kind: 'チーム制作', type: 'team', genre: 'ウェーブ防衛アクション', summary: '凍結爆弾で敵を迎撃し、Waveを攻略するアクションゲーム。敵の出現設定から戦闘進行までを実装。', tech: ['Unity', 'C#', 'ScriptableObject'], image: 'bomb-crash/gameplay-wave-10.png', alt: 'Bomb Crash旧作のWave 10戦闘画面', gallery: [{ image: 'bomb-crash/wave-spawn-settings.png', alt: 'Endless Waveの敵出現設定' }, { image: 'bomb-crash/skill-data-settings.png', alt: 'DelayPulseのスキルScriptableObject設定' }], goal: '迫る敵を迎撃し、Waveが進むごとに厳しくなる戦場をできるだけ長く生き残る。', origin: '敵を倒すだけでなく、出現の組み合わせやWave進行そのものを遊びの変化にするため、設定データから戦闘を組み立てる構成にしました。', process: ['Waveルールを設定する', 'ルールから出現内容を生成する', '進行管理がスポーン処理へ渡す', '敵を迎撃して次のWaveへ進む'], reflection: '表示Wave番号より1大きい番号を生成器へ渡すため、番号と敵比重・ボス周期の対応確認が必要です。IntervalWaveData.readyTimeは生成されますが、進行側は固定1秒待機です。敵候補が空の場合などの境界条件検証も改善候補です。', scale: '3名制作', duration: '3ヵ月', codeTitle: 'Wave出現重みを時間軸から計算する', code: 'float t = Mathf.InverseLerp(pattern.startWave, pattern.peakWave, waveNumber);\nfloat weight = Mathf.Lerp(0f, pattern.peakWeight, Mathf.Clamp01(t));\n\nif (weight > 0f)\n    options.Add(new IntervalWaveData.EnemySpawnOption\n    {\n        enemySO = pattern.enemySO,\n        weight = weight\n    });', codeNote: 'Bomb CrashのWaveGeneratorにある重み計算の抜粋。' },
+  { id: 'bomb-crash-overdrive', gameplay: { youtube: 'zQ9WkZkAWtY', caption: '敵のカウントダウンを見ながら戦うOverDrive', edition: 'リメイク版' }, gameplayClips: [{ youtube: 'pQ53e4TLCJE', caption: 'Wave進行と敵カウントダウンが見える旧作映像', edition: '旧作 Bomb Crash' }], role: '企画・プログラミング・UI実装', links: [{ label: 'Unityroomでプレイ', url: 'https://unityroom.com/games/bomb-crash_overdrive' }, { label: 'GitHubソース・資料', url: 'https://github.com/HinataPiyo/BombCrash-OverDrive' }, { label: '旧作 Bomb Crash の作品ページ', url: 'bomb-crash.html' }], title: 'BombCrash OverDrive', kind: '個人制作', type: 'personal', genre: 'ローグライクアクション', summary: '爆発までのカウントを持つ敵を見極め、爆弾とラン中のスキル選択で戦場をさばくBomb Crashの再構成版。', tech: ['Unity 6', 'C#', 'Input System', 'UI Toolkit'], image: 'bomb-crash-overdrive/cover.png', alt: 'BombCrash OverDriveのゲーム画面', gallery: [{ image: 'bomb-crash-overdrive/upgrade-screen.png', alt: 'スクラップで爆弾を強化する画面' }, { image: 'bomb-crash-overdrive/companion-skill-select.png', alt: 'ラン中にオトモスキルを選ぶ画面' }, { image: 'bomb-crash-overdrive/comparison-before.png', alt: '旧作Bomb Crashの戦闘画面' }, { image: 'bomb-crash-overdrive/comparison-after.png', alt: 'BombCrash OverDriveのボス戦' }, { image: 'bomb-crash-overdrive/spawn-timeline-enemies.png', alt: '時間経過による敵出現数のグラフ' }, { image: 'bomb-crash-overdrive/spawn-timeline-boss.png', alt: 'ボスの出現タイミングのグラフ' }, { image: 'bomb-crash-overdrive/spawn-timeline-table.png', alt: '時間ごとの敵出現スケジュール' }], goal: '敵の爆発タイミングを読み、限られた時間の中で狙いとスキルを選んで生き残る。', origin: 'Bomb Crashの遊びを再構成し、敵のカウントダウンとラン中の選択を軸にした個人制作として作り直しました。', process: ['敵のカウントを読む', '爆弾を狙って投げる', '強化を選び、次の状況に備える'], reflection: '再構成時の変更点や計測記録は、公開資料からは確認できません。', scale: '個人制作でリメイク', duration: '1ヵ月' },
+  { id: 'nezumitori', gameplayClips: [{ file: 'nezumitori-compose-ui-01.mp4', caption: '素材を選び、正しい枠へ並べる合成パズル' }, { file: 'nezumitori-compose-ui-02.mp4', caption: '素材を使い、レシピを完成させる流れ' }, { file: 'nezumitori-portrait-ui.mp4', caption: '肖像画を並べ替えて鍵を開けるパズル' }], role: 'プログラミング・プランナー補佐', links: [{ label: 'デモを入手', url: 'https://drive.google.com/file/d/1TGgH_VYxalOJYnn1BZGu6jn8444vmU6E/view?usp=drive_link' }, { label: 'GitHubソース・資料', url: 'https://github.com/HinataPiyo/MouseTrap' }], title: 'ねずみとり / MouseTrap', kind: '2名制作', type: 'team', genre: '2D探索アドベンチャー', summary: '部屋を調べ、会話やアイテム、パズルを手がかりに進む探索ゲーム。現在公開されているデモ範囲も明記。', tech: ['Unity 6', 'C#', 'Input System', 'UI Toolkit', 'uGUI'], image: 'nezumitori/group-photo.png', alt: 'ねずみとりに登場するキャラクターたち', gallery: [{ image: 'nezumitori/title-screen.png', alt: 'ねずみとりのタイトル画面' }, { image: 'nezumitori/character-girl.png', alt: '少女のキャラクター' }, { image: 'nezumitori/character-boy.png', alt: '少年のキャラクター' }, { image: 'nezumitori/character-glasses-boy.png', alt: '眼鏡少年のキャラクター' }, { image: 'nezumitori/character-delinquent-boy.png', alt: '不良少年のキャラクター' }, { image: 'nezumitori/character-twin-tail-girl.png', alt: 'ツインテール少女のキャラクター' }], goal: '職員室から図書室へ進み、散らばった本を正しい順番で戻してデモ用エンディングに到達する。', origin: '人物や場所を調べて集めた手がかりが、最後の仕掛けにつながる探索の流れを作ることを目指しました。企画上の舞台と現在のデモ内容は異なるため、遊べる範囲を区別しています。', process: ['部屋の対象を調べる', '会話やアイテムから手がかりを得る', '図書室へ移動する', '本を正しい順序で戻す'], reflection: 'デモでは一部の部屋や企画段階のキャラクターを操作できません。完成版の範囲として誤解されないよう、公開デモで遊べる範囲と企画内容を分けて表示しています。', scale: '2名制作', duration: '記録未確認' },
+  { id: 'algomate-colony', gameplay: { youtube: 'RtqT31HnvDc', caption: 'コマンド入力から資源運搬までのゲームプレイ' }, role: '企画・プログラミング・UI実装', links: [{ label: 'Windows版を入手', url: 'https://drive.google.com/file/d/1rnjmrkqYXmTL-8J5vs-NfJi5iNY57M8A/view?usp=drive_link' }, { label: 'GitHubソース・仕様資料', url: 'https://github.com/HinataPiyo/AlgomateColony/tree/defcfa9106017b945ea5edced54b6ad56786ce4b' }], title: 'Algomate Colony', kind: 'チーム制作', type: 'team', genre: 'コマンドシミュレーション', summary: 'ロボットにMove・Gather・Depositを命令し、資源を集めて拠点を発展させるシミュレーション。実装範囲はチュートリアルまで。', tech: ['Unity', 'C#', 'JSON'], image: 'algomate-colony/cover.png', alt: 'Algomate Colonyのゲーム画面', gallery: [{ image: 'algomate-colony/command-editor.png', alt: 'コマンドを入力して実行するエディター画面' }, { image: 'algomate-colony/command-move.png', alt: 'Moveコマンドの説明画面' }, { image: 'algomate-colony/command-gather.png', alt: 'Gatherコマンドの説明画面' }, { image: 'algomate-colony/command-deposit.png', alt: 'Depositコマンドの説明画面' }, { image: 'algomate-colony/command-success.png', alt: 'コマンド成功時の表示' }, { image: 'algomate-colony/command-error.png', alt: 'コマンドエラー時の表示' }, { image: 'algomate-colony/location-panel.png', alt: '場所を選ぶパネル' }, { image: 'algomate-colony/tutorial-custom-picture.png', alt: 'チュートリアルのカスタム画像' }, { image: 'algomate-colony/tutorial-01.png', alt: 'チュートリアル画面' }], goal: '命令の順番を組み立て、ロボットに資源を集めさせてチュートリアルの拠点目標を達成する。', origin: 'キャラクターを直接動かす代わりに、作業手順を考えてロボットへ命令する遊びを形にしました。', process: ['ロボットを選ぶ', 'Move・Gather・Depositを順に入力する', '命令を検査して逐次実行する', '資源を倉庫へ運びチュートリアル目標を達成する'], reflection: '遊べる範囲はチュートリアルまでです。条件分岐やループ、加工、生産、エネルギー管理などは未実装で、ゲーム本編の完成状態ではありません。', scale: 'チーム制作', duration: '記録未確認', codeTitle: '命令の目的地をWaypointに分割する', code: 'for (int i = 1; i <= stepCount; i++)\n{\n    Vector2 point = Vector2.Lerp(\n        start, end, i / (float)stepCount);\n    waypoints.Enqueue(point);\n}', codeNote: '旧作品ページ掲載の経路点生成例。障害物を考慮した全体経路探索ではなく、直線上の点列をたどります。' },
+  { id: 'finger-dojo', gameplay: { youtube: 'SCQiiwp8oTc', caption: 'FingerDojoのゲームプレイショート' }, role: '企画・プログラミング・UI実装', links: [{ label: '動画デモ', url: 'https://drive.google.com/file/d/1LMfXinCZ1BvhaGgafi9iV30i4J2_bIfd/view?usp=sharing' }, { label: 'GitHubソース・資料', url: 'https://github.com/HinataPiyo/FingerDojo/tree/d67c1013a0b5d9d0be5c930bf85de006bd72d627' }], title: '指道場 / FingerDojo', kind: 'チーム制作', type: 'team', genre: 'タイミング対戦', summary: '指撃・カウンター・休息を使い分け、入力タイミングで1対1の勝敗を決めるバトルゲーム。', tech: ['Unity', 'C#', 'UI Toolkit'], image: 'finger-dojo/cover.png', alt: 'FingerDojoのサムネイル', gallery: [{ image: 'finger-dojo/home-screen.png', alt: '難易度とスキル設定を選ぶホーム画面' }, { image: 'finger-dojo/battle-standby.png', alt: '戦闘中のコマンド画面' }, { image: 'finger-dojo/player-counter.png', alt: 'カウンターを行う戦闘場面' }, { image: 'finger-dojo/player-staggered.png', alt: 'プレイヤーが攻撃を受けた場面' }, { image: 'finger-dojo/enemy-healing.png', alt: '敵が回復する戦闘場面' }], goal: '相手の行動と自分の状態を読み、指撃・カウンター・休息の選択で優位を作る。', origin: '攻撃ボタンを連打するのではなく、行動選択とタイミング判定を戦闘の中心に置く試作として制作しました。', process: ['対戦相手と設定を選ぶ', '指撃・カウンター・休息を選択する', 'タイミング判定から結果を反映する', 'HPと勝敗を確認する'], reflection: '試作中の作品です。公開動画や開発工数は資料から確認できません。', scale: '個人制作', duration: '記録未確認' },
+  { id: 'absolute-color', gameplay: { youtube: '62C6vth-yDw', caption: 'RGBスライダーで色を合わせるゲームプレイ' }, role: '担当範囲の記録なし', links: [{ label: 'Unityroomでプレイ', url: 'https://unityroom.com/games/absolutecolor01' }, { label: 'GitHubソース・技術資料', url: 'https://github.com/HinataPiyo/AbsoluteColor' }], title: 'AbsoluteColor', kind: '個人制作', type: 'personal', genre: '色合わせゲーム', summary: '見本色をRGBスライダーで再現する全5ラウンドのゲーム。回答と色差に応じて判定・得点を表示。', tech: ['Unity 6', 'C#', 'UI Toolkit', 'ScriptableObject'], image: 'absolute-color/cover.png', alt: 'AbsoluteColorのサムネイル', goal: '制限時間内にRGBを調整し、見本色へ近づけて全5ラウンドのスコアを伸ばす。', origin: '色を見て調整する操作を、時間制限とラウンド制のある短いゲームにまとめました。', process: ['見本色を確認する', 'RGBスライダーで回答色を調整する', '決定または時間切れで採点する', '全5ラウンド後に総合結果を見る'], reflection: '資料上、ランク判定順の不具合、イベント解除とシングルトン依存、実機計測や自動テスト未実施を改善点として整理しています。', scale: '個人制作', duration: '記録未確認', codeTitle: 'RGBの平均絶対差で色差を求める', code: 'difference = (|Ranswer - Rtarget|\n            + |Ganswer - Gtarget|\n            + |Banswer - Btarget|) / 3', codeNote: '現行実装の指標。知覚色差を表すものではありません。' },
+  { id: 'sword-slicer', gameplay: { youtube: 'XoulBDcGWyg', caption: '剣を回転させて投げるゲームプレイ' }, role: '担当範囲の記録なし', links: [{ label: 'Unityroomでプレイ', url: 'https://unityroom.com/games/sword-slicer' }, { label: 'GitHubソース・技術資料', url: 'https://github.com/HinataPiyo/SwordSlicer' }], title: '超回転！ぶーめらんブレード', kind: '個人制作', type: 'personal', genre: '防衛サバイバルアクション', summary: '剣をドラッグして回転させて投擲し、敵を迎撃。引く方向と回転量が軌道や攻撃間隔に影響します。', tech: ['Unity 6', 'C#', 'Input System', 'UI Toolkit'], image: 'sword-slicer/cover.png', alt: '超回転！ぶーめらんブレードのサムネイル', goal: '投擲の方向と回転を調整して敵を倒し、防衛ラインを守りながら生き残る。', origin: '剣を投げる入力を単なる方向指定にせず、ドラッグ中の回転も飛行と攻撃テンポへ反映する遊びを設計しました。', process: ['難易度と強化を選ぶ', '剣をドラッグして回転させる', '離して投擲し、敵を攻撃する', '撃破報酬で強化し、戦績を確認する'], reflection: '敵抽選の重み合計が1を超えるデータでは一部の敵が選ばれない問題を資料で確認。重みの正規化と確率分布テストが改善候補です。敵の能力構成が増えた場合は継承からコンポジションへの見直しも検討しています。', scale: '個人制作', duration: '記録未確認' }
+];
+const imageRoot = 'assets/media/images/';
+const technicalStories = window.portfolioTechnicalStories || {};
+const card = (p, i) => `<a class="project-card" data-kind="${p.type}" href="projects/${p.id}.html"><div class="card-image"><img src="${imageRoot + p.image}" alt="${p.alt}" loading="lazy"><span class="card-index">${String(i + 1).padStart(2, '0')}</span></div><div class="card-body"><div class="card-kicker"><span>${p.genre}</span><span>${p.kind}</span></div><h3>${p.title}</h3><span class="card-arrow" aria-hidden="true">↗</span><p>${p.summary}</p><div class="card-tech">${p.tech.slice(0, 3).map(t => `<span>${t}</span>`).join('')}</div></div></a>`;
+const grid = document.querySelector('#project-grid');
+if (grid) grid.innerHTML = projects.filter(project => project.listed !== false).map(card).join('');
+const showcase = document.querySelector('#intro-showcase');
+if (showcase) {
+  const highlights = projects.filter(project => project.listed !== false).flatMap(project => (technicalStories[project.id] || [])
+    .flatMap(story => story.media.filter(media => media.image).map(media => ({ project, story, media }))));
+  for (let i = highlights.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[highlights[i], highlights[j]] = [highlights[j], highlights[i]] }
+  const selected = [], usedProjects = new Set();
+  for (const item of highlights) { if (!usedProjects.has(item.project.id)) { selected.push(item); usedProjects.add(item.project.id) } if (selected.length === 3) break }
+  showcase.innerHTML = selected.map(({ project, story, media }, index) => `<a class="intro-highlight intro-highlight-${index + 1}" href="projects/${project.id}.html#implementation"><img src="${imageRoot + media.image}" alt="${media.alt || media.caption}" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="intro-highlight-label"><small>${project.title} / ${story.title}</small><strong>実装の見どころを見る ↗</strong></span></a>`).join('');
+}
+const filters = [...document.querySelectorAll('.filter-button')];
+filters.forEach(btn => btn.addEventListener('click', () => { filters.forEach(x => { x.classList.toggle('is-active', x === btn); x.setAttribute('aria-pressed', x === btn ? 'true' : 'false') }); document.querySelectorAll('.project-card').forEach(card => card.hidden = btn.dataset.filter !== 'all' && card.dataset.kind !== btn.dataset.filter) }));
+const menu = document.querySelector('.menu-toggle'), mobile = document.querySelector('#mobile-nav');
+if (menu && mobile) { menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); mobile.hidden = !open }); mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.setAttribute('aria-expanded', 'false'); mobile.hidden = true })) }
+const body = document.body;
+const escapeCode = (source) => source.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const renderMedia = (media) => {
+  if (media.image) return `<figure><img src="../${imageRoot + media.image}" alt="${media.alt || media.caption}" loading="lazy"><figcaption>${media.caption}</figcaption></figure>`;
+  if (media.file) return `<figure><video controls preload="metadata"><source src="../assets/media/videos/${media.file}" type="video/mp4">動画を再生できません。</video><figcaption>${media.caption}</figcaption></figure>`;
+  if (media.drive) return `<figure><div class="tech-embed"><iframe src="https://drive.google.com/file/d/${media.drive}/preview" title="${media.caption}" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><figcaption>${media.caption}</figcaption></figure>`;
+  return '';
+};
+const renderGameplayVideo = (video) => video.file ? `<figure class="gameplay-video">${video.edition ? `<p class="gameplay-edition ${video.edition === '旧作 Bomb Crash' ? 'is-legacy' : 'is-remake'}">${video.edition}</p>` : ''}<video controls preload="metadata"><source src="../assets/media/videos/${video.file}" type="video/mp4">動画を再生できません。</video><figcaption>${video.caption}</figcaption></figure>` : `<figure class="gameplay-video">${video.edition ? `<p class="gameplay-edition ${video.edition === '旧作 Bomb Crash' ? 'is-legacy' : 'is-remake'}">${video.edition}</p>` : ''}<div class="tech-embed"><iframe src="https://www.youtube-nocookie.com/embed/${video.youtube}" title="${video.caption}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>${video.caption}</figcaption></figure>`;
+if (body?.dataset.project) {
+  const p = projects.find(x => x.id === body.dataset.project);
+  if (!p) { location.href = '../index.html' } else {
+    document.title = `${p.title} — 清水日向多`;
+    const host = document.querySelector('#project-content');
+    const stories = technicalStories[p.id] || [];
+    const pairedImages = new Set(stories.flatMap(story => story.media.filter(media => media.image).map(media => media.image)));
+    const remakeImageNames = ['bomb-crash-overdrive/comparison-before.png', 'bomb-crash-overdrive/comparison-after.png'];
+    const extraGallery = (p.gallery || []).filter(image => !pairedImages.has(image.image) && !(p.id === 'bomb-crash-overdrive' && remakeImageNames.includes(image.image)));
+    const remakeComparisonMarkup = p.id === 'bomb-crash-overdrive' ? `<section class="remake-comparison" aria-labelledby="remake-comparison-title"><div class="section-heading"><div><p class="eyebrow">REMAKE / BEFORE &amp; AFTER</p><h2 id="remake-comparison-title">Bomb CrashからOverDriveへ</h2></div><p>旧作の仕組みをそのまま引き継いだのではなく、遊びの中心と情報の見せ方を組み直しました。</p></div><div class="remake-compare-grid"><article class="remake-version"><figure><img src="../${imageRoot}bomb-crash-overdrive/comparison-before.png" alt="旧作Bomb Crash。画面上部にWave番号と進行ゲージがあり、敵にも個別カウントが表示されている"><figcaption>旧作 / Wave 10</figcaption></figure><div><p class="remake-version-label">BOMB CRASH</p><h3>Waveを越えていく進行</h3><p>Wave番号と進行ゲージで、ウェーブ制の進み具合を示します。敵ごとのカウントダウンもすでに存在していました。</p></div></article><article class="remake-version"><figure><img src="../${imageRoot}bomb-crash-overdrive/comparison-after.png" alt="BombCrash OverDrive。画面上部に経過時間とスコア、敵ごとに残りカウントが表示されている"><figcaption>リメイク / 経過時間 301.3秒</figcaption></figure><div><p class="remake-version-label">BOMBCRASH OVERDRIVE</p><h3>時間切れになる敵をさばく</h3><p>敵のカウントダウンを戦闘の中心に置き、経過時間・スコアとあわせて状況を把握できる構成にしました。</p></div></article></div><div class="remake-notes"><article><h3>変えた目的</h3><p>Waveを順に攻略する遊びから、増え続ける敵のうち誰を先に処理するか判断し続けるサバイバルへ焦点を移しました。</p></article><article><h3>ブラッシュアップ</h3><p>旧作の複雑な装備・強化と画面UIを整理し、照準・投擲・着弾の手応えをプレイの中心に。ラン中はオトモスキル選択、プレイ間は爆弾強化へ役割を分け、一投ごとの爽快感を高める構成を目指しました。</p></article></div></section>` : '';
+    const remakeDesignSprites = [
+      { file: 'enemy-idle.png', label: '待機' },
+      { file: 'enemy-horizontal.png', label: '左右移動' },
+      { file: 'enemy-vertical.png', label: '上下移動' },
+      { file: 'enemy-bounce.png', label: '反射移動' },
+      { file: 'enemy-diagonal.png', label: '左右＋上下' },
+      { file: 'boss-crown.png', label: 'ボス' }
+    ];
+    const remakeDesignMarkup = p.id === 'bomb-crash-overdrive' ? `<section class="remake-design" aria-labelledby="remake-design-title"><div class="section-heading"><div><p class="eyebrow">ENEMY &amp; BOSS DESIGN</p><h2 id="remake-design-title">敵の動きとボス戦を再設計</h2></div><p>敵の位置だけでなく移動も読み、投擲先を選ぶ遊びを加えました。</p></div><div class="enemy-sprite-grid">${remakeDesignSprites.map(sprite => `<figure><img src="../${imageRoot}bomb-crash-overdrive/enemy-types/${sprite.file}" alt="${sprite.label}の敵スプライト"><figcaption>${sprite.label}</figcaption></figure>`).join('')}</div><div class="remake-design-notes"><article><h3>敵の移動を読み、投擲先を決める</h3><p>旧作の通常敵はランダムな位置に出現し、その場に留まる構成でした。OverDriveでは上下・左右・反射の移動処理を別モジュールに分け、EnemyDataSOで使う種類を指定します。組み合わせも選べるため、敵の進行方向を見て先回りして狙う判断が生まれます。</p></article><article><h3>スタンピードから時間制のボスイベントへ</h3><p>旧作は10Waveごとにスタンピードが発生し、別途25Waveごとにボスも登場しました。OverDriveではWave制とスタンピードをなくし、標準設定で60秒ごとにボスが出現する進行へ再構成。ボスがいる間は通常敵の新規出現を止め、戦場の山場を明確にしています。</p></article><article><h3>雑魚敵への対処も求めるボス戦</h3><p>王冠付きのボスは通常敵より大きく、基礎耐久45・カウント30秒（通常敵は耐久8・10秒）。最初に雑魚敵を3体召喚し、その群れが残る間はシールド付与・移動速度上昇・ランダムワープのいずれかを行います。雑魚の処理とボスへの攻撃を切り替える場面を作り、オトモスキルを活用する狙いです。</p></article></div></section>` : '';
+    const gameplayVideos = p.id === 'bomb-crash-overdrive' ? [...(p.gameplayClips || []), ...(p.gameplay ? [p.gameplay] : [])] : [...(p.gameplay ? [p.gameplay] : []), ...(p.gameplayClips || [])];
+    const gameplayMarkup = gameplayVideos.length ? ("<section class='gameplay-section' aria-labelledby='gameplay-title'><div class='section-heading'><div><p class='eyebrow'>GAMEPLAY</p><h2 id='gameplay-title'>プレイ動画</h2></div><p>" + (p.id === 'bomb-crash-overdrive' ? "旧作とリメイク版のプレイ映像を並べて紹介します。" : p.title + "のルールや操作感をプレイ映像で確認できます。") + "</p></div><div class='gameplay-video-grid'>" + gameplayVideos.map(renderGameplayVideo).join('') + "</div></section>") : '';
+    const technicalMarkup = stories.length ? `${remakeComparisonMarkup}${remakeDesignMarkup}<section class="tech-section" id="implementation" aria-labelledby="tech-section-title"><div class="section-heading"><div><p class="eyebrow">IMPLEMENTATION</p><h2 id="tech-section-title">実装の見どころ</h2></div><p>各カードでスクリーンショットや開発時の記録と、対応する実装を紹介します。</p></div><div class="tech-story-list">${stories.map((story, index) => `<article class="tech-story ${index % 2 ? 'is-reverse' : ''}"><div class="tech-story-copy"><p class="tech-story-index">TECHNICAL POINT ${String(index + 1).padStart(2, '0')}</p><h3>${story.title}</h3><p>${story.body}</p>${story.code && p.code ? `<details class="tech-code"><summary>関連コードを見る：${p.codeTitle}</summary><pre class="code-frame"><code>${escapeCode(p.code)}</code></pre><p class="code-caption">${p.codeNote}</p></details>` : ''}</div><div class="tech-story-media ${story.media.length === 1 ? 'is-single' : ''}">${story.media.map(renderMedia).join('')}</div></article>`).join('')}</div></section>` : '';
+    host.innerHTML = `<div class="project-hero"><a class="back-link" href="../index.html#works">← 作品一覧へ戻る</a><div class="project-heading"><div><p class="eyebrow">${p.genre} / ${p.kind}</p><h1>${p.title}</h1></div><div class="project-badges">${p.tech.map(t => `<span>${t}</span>`).join('')}</div></div><p class="project-lead">${p.summary}</p><dl class="project-facts"><div class="project-fact"><dt>制作体制 / 担当</dt><dd>${p.scale}<br>${p.role || '資料記載なし'}</dd></div><div class="project-fact"><dt>使用技術</dt><dd>${p.tech.join(' / ')}</dd></div><div class="project-fact"><dt>開発期間</dt><dd>${p.duration}</dd></div><div class="project-fact"><dt>工数</dt><dd>資料記載なし</dd></div></dl></div><figure class="project-visual"><img src="../${imageRoot + p.image}" alt="${p.alt}" fetchpriority="high"><figcaption>${p.alt}</figcaption></figure>${gameplayMarkup}<section class="story-grid"><div class="story-label">01 / 制作の背景</div><div class="story-copy"><h2>企画の出発点</h2><p>${p.origin}</p><p class="notice">制作時の個人的な経緯ではなく、既存の企画・仕様・作品内容から確認できる狙いを整理しています。</p></div></section>${technicalMarkup}${extraGallery.length ? `<section class="project-gallery"><div class="section-heading"><div><p class="eyebrow">MORE SCREENS</p><h2>作品ビジュアル</h2></div></div><div class="project-gallery-grid">${extraGallery.map(g => `<figure><img src="../${imageRoot + g.image}" alt="${g.alt}" loading="lazy"><figcaption>${g.alt}</figcaption></figure>`).join('')}</div></section>` : ''}<section class="detail-sections"><article class="detail-block"><h2>ゲームの目的</h2><p>${p.goal}</p></article><article class="detail-block"><h2>概要</h2><p>${p.summary}</p></article><article class="detail-block"><h2>ゲームの流れ</h2><ol>${p.process.map(step => `<li>${step}</li>`).join('')}</ol></article><article class="detail-block"><h2>反省点・次の改善</h2><p>${p.reflection}</p></article></section>${p.links?.length ? `<section class="project-links"><h2>プレイ・ソース・資料</h2><div class="project-link-list">${p.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</div></section>` : ''}<div class="project-end"><a href="../index.html#works">← ほかの作品を見る</a><span class="notice">制作期間・工数は資料に記載がないため未記載です。</span></div>`;
+  }
+}

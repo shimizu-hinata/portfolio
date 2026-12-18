@@ -1,204 +1,188 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="ja">
 
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="description" content="各ゲームの遊び方と操作方法をまとめた簡易マニュアルです。" />
-	<title>簡易マニュアル | Game Portfolio</title>
-	<script src="assets/js/theme-init.js"></script>
-	<link rel="stylesheet" href="assets/css/main.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="掲載ゲームの操作方法と公開デモ・ダウンロード情報。">
+    <title>遊び方・操作方法 — 清水日向多</title>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/site.js" defer></script>
 </head>
 
-<body class="is-preload">
-	<a class="skip-link" href="#main">本文へスキップ</a>
-
-	<div id="wrapper">
-		<div id="main">
-			<article class="post">
-				<ul class="actions">
-					<li><a href="index.html" class="button small">ホームに戻る</a></li>
-				</ul>
-				<header class="project-header">
-					<div class="title">
-						<h1>簡易マニュアル</h1>
-						<p>各ゲームの遊び方と操作方法です。実行ファイルを配布しているゲームには、ダウンロードリンクも載せています。</p>
-					</div>
-				</header>
-
-				<nav class="manual-picker" aria-label="ゲーム別マニュアル">
-					<h2>どのゲームの操作方法ですか？</h2>
-					<p>ゲームを選ぶと、その作品の説明だけを開けます。ねずみとりの操作は作品ページで確認できます。</p>
-					<div class="manual-picker-grid">
-						<a class="manual-picker-card" href="#kaomoji"><strong>Kaomoji Clash</strong><span>顔文字をドラッグして敵にぶつける。Android・Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="#bombcrash"><strong>Bomb Crash</strong><span>凍結爆弾で敵を迎撃する。Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="#fingerdojo"><strong>指道場 / FingerDojo</strong><span>指撃・カウンター・休息を使う試作ゲーム。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="#algomate"><strong>Algomate Colony</strong><span>ロボットにコマンドを入力して資源を集める。Windows版あり。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="#absolutecolor"><strong>AbsoluteColor</strong><span>RGBスライダーでお題の色を再現する。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="#swordslicer"><strong>超回転！ぶーめらんブレード</strong><span>剣をドラッグして投げ、敵を迎撃する。</span><span class="manual-picker-action">マニュアルを開く →</span></a>
-						<a class="manual-picker-card" href="nezumitori.html#controls"><strong>ねずみとり / MouseTrap</strong><span>WASDで移動し、E / Spaceで調べる。デモの操作案内。</span><span class="manual-picker-action">操作を見る →</span></a>
-					</div>
-				</nav>
-
-				<details class="manual-section" id="kaomoji">
-					<summary><h2>Kaomoji Clash</h2><span>顔文字を引っ張って発射し、敵にぶつけて倒すWave制のゲーム。</span></summary>
-					<div class="manual-game-content">
-					<p>顔文字を引っ張って発射し、敵にぶつけて倒すWave制のゲームです。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>顔文字をドラッグして、離すと発射します。狙う方向と引く距離で飛び方が変わります。</li>
-						<li>引く距離が短すぎると発射されません。</li>
-						<li>壁に当たると反射するので、跳ね返りを使って敵に当てることもできます。</li>
-						<li>タッチ専用の操作です。PCのマウスでは操作できません。</li>
-					</ul>
-					<h3>入手</h3>
-					<ul class="actions download-actions">
-						<li><a href="https://drive.google.com/file/d/1-VPgL-ipMn2hWEqfSBidXNOh1_pamVB_/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">Android版（.apk）</a></li>
-						<li><a href="https://drive.google.com/file/d/1BHumg28tov_kHwYOUsf6FRPFnXxUhrHB/view?usp=drive_link" class="button" target="_blank" rel="noopener noreferrer">実行ファイル（.exe）</a></li>
-						<li><a href="kaomoji.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<details class="manual-section" id="bombcrash">
-					<summary><h2>Bomb Crash</h2><span>凍結爆弾で敵を迎撃する2Dアクション。</span></summary>
-					<div class="manual-game-content">
-					<p>凍結爆弾の着弾位置を調整して、爆発までのカウントダウンがある敵を倒す2Dアクションです。時間内に倒せないと敵が爆発し、ゲームオーバーになります。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>左右移動：← / →</li>
-						<li>爆弾の着弾位置の調整：↑ / ↓</li>
-						<li>爆弾を投げる：Space</li>
-						<li>装備したオトモスキル：Z / X / C（自動発動にも設定できます）</li>
-						<li>必殺技（使えるとき）：V</li>
-						<li>ホーム画面などのUI：マウスクリック。ゲームオーバー演出後にホームへ戻るときはSpace</li>
-					</ul>
-					<h3>ルール</h3>
-					<ul>
-						<li>爆弾の所持数には上限があり、時間がたつと補充されます。</li>
-						<li>敵が出終わり、フィールド上の敵をすべて倒すと次のWaveへ進みます。</li>
-						<li>ホーム画面のスキルガチャは未実装のため、ボタンは押せません。</li>
-					</ul>
-					<h3>入手</h3>
-					<ul class="actions download-actions">
-						<li><a href="https://drive.google.com/file/d/1i8zCdus-vOQ-KaE83p5uE_9-xqK1dx_b/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">実行ファイルをダウンロード</a></li>
-						<li><a href="bombcrash.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<details class="manual-section" id="fingerdojo">
-					<summary><h2>指道場</h2><span>指撃・カウンター・休息を選んで戦う試作ゲーム。</span></summary>
-					<div class="manual-game-content">
-					<p>手のキャラクター同士が戦う、タイミング入力型の1対1バトルです。現在は試作段階です。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>画面のボタンで「指撃」「カウンター」「休む」を選びます。</li>
-						<li>指撃：ボタンを押すとタイミングバーが動くので、狙った位置で画面を押します。バーの位置が良いほどダメージが大きくなります。</li>
-						<li>カウンター：入力後0.5秒の間に敵の攻撃を受けると、被ダメージを無効にして反撃します。</li>
-						<li>休む：2秒かけてHPを回復します。回復中は無防備で、敵の攻撃を受けると中断します。</li>
-					</ul>
-					<h3>入手</h3>
-					<p>実行ファイルはありません。</p>
-					<ul class="actions download-actions">
-						<li><a href="fingerdojo.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<details class="manual-section" id="algomate">
-					<summary><h2>Algomate Colony</h2><span>ロボットにコマンドを入力し、資源採集・運搬を指示する。</span></summary>
-					<div class="manual-game-content">
-					<p>ロボット「アルゴメイト」にコマンドを入力して、資源の採集と運搬を指示するシミュレーションです。キャラクターを直接動かすのではなく、作業の順序を組み立てます。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>アルゴメイトを選び、入力欄に1行1コマンドで入力します。</li>
-						<li>入力が正しいと「成功」と表示され、実行ボタンが押せるようになります。1行でも不正な行があると「失敗」になります。</li>
-						<li>各行の末尾には「;」を付けます。</li>
-					</ul>
-					<h3>コマンド</h3>
-					<ul>
-						<li><code>Move(場所);</code> 指定した場所へ移動します。location、warehouse、rock、tree、ironOreなどを指定できます。</li>
-						<li><code>Gather(対象);</code> 対象へ移動したあと、rock、tree、ironOreなどを採集します。</li>
-						<li><code>Deposit(素材名, 数量);</code> 近くの倉庫へ、指定した素材を指定した数量だけ預けます。</li>
-					</ul>
-					<pre class="tech-code"><code>Move(rock);
+<body class="manual-page"><a class="skip-link" href="#main">本文へスキップ</a>
+    <header class="site-header"><a class="wordmark" href="index.html"><span class="mark">H</span><span>HINATA
+                SHIMIZU<small>UNITY GAME PROGRAMMER</small></span></a>
+        <nav class="desktop-nav"><a href="index.html#works">作品一覧</a><a href="index.html#samples">技術サンプル</a><a
+                href="index.html#profile">プロフィール</a><button class="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="mobile-nav"><span></span><span></span><span class="sr-only">メニュー</span></button>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション" hidden><a href="index.html#works">作品一覧</a><a
+            href="index.html#samples">技術サンプル</a><a href="index.html#profile">プロフィール</a><a href="manual.html">操作方法</a>
+    </nav>
+    <main id="main" class="section-wrap">
+        <header class="manual-intro">
+            <p class="eyebrow">PLAYER GUIDE</p>
+            <h1>遊び方・操作方法</h1>
+            <p>掲載作品の操作と、確認できる公開・ダウンロード先をまとめました。デモや試作の範囲も作品ごとに記載しています。</p>
+        </header>
+        <nav class="manual-picker-grid" aria-label="作品別マニュアル"><a class="manual-picker-card"
+                href="#kaomoji"><strong>Kaomoji Clash</strong><span>ドラッグして顔文字を発射</span></a><a class="manual-picker-card"
+                href="#bomb-crash"><strong>Bomb Crash</strong><span>方向を調整して凍結爆弾を投げる</span></a><a
+                class="manual-picker-card" href="#overdrive"><strong>BombCrash
+                    OverDrive</strong><span>照準を動かし爆弾を投げる</span></a><a class="manual-picker-card"
+                href="#mouse-trap"><strong>ねずみとり</strong><span>WASDで移動、E / Spaceで調べる</span></a><a
+                class="manual-picker-card" href="#algomate"><strong>Algomate
+                    Colony</strong><span>コマンドでロボットへ作業を指示</span></a><a class="manual-picker-card"
+                href="#finger-dojo"><strong>指道場</strong><span>指撃・カウンター・休息を選択</span></a><a class="manual-picker-card"
+                href="#absolute-color"><strong>AbsoluteColor</strong><span>RGBスライダーで色を調整</span></a><a
+                class="manual-picker-card" href="#sword-slicer"><strong>ぶーめらんブレード</strong><span>剣をドラッグして回転・投擲</span></a>
+        </nav>
+        <details class="manual-section" id="kaomoji">
+            <summary>
+                <h2>Kaomoji Clash</h2><span>顔文字を引っ張って発射するWave制アクション。</span>
+            </summary>
+            <div class="manual-game-content">
+                <h3>操作</h3>
+                <ul>
+                    <li>顔文字をドラッグし、離すと発射します。方向と引く距離で飛び方が変わります。</li>
+                    <li>引く距離が短すぎると発射されません。壁の反射も利用できます。</li>
+                    <li>現行の操作はタッチ専用です。PCのマウスでは操作できません。</li>
+                </ul>
+                <h3>入手</h3>
+                <div class="manual-downloads"><a
+                        href="https://drive.google.com/file/d/1-VPgL-ipMn2hWEqfSBidXNOh1_pamVB_/view?usp=drive_link"
+                        target="_blank" rel="noopener noreferrer">Android版</a><a
+                        href="https://drive.google.com/file/d/1BHumg28tov_kHwYOUsf6FRPFnXxUhrHB/view?usp=drive_link"
+                        target="_blank" rel="noopener noreferrer">Windows版</a><a
+                        href="projects/kaomoji-clash.html">作品紹介</a></div>
+            </div>
+        </details>
+        <details class="manual-section" id="bomb-crash">
+            <summary>
+                <h2>Bomb Crash</h2><span>凍結爆弾で敵を迎撃するチーム制作作品。</span>
+            </summary>
+            <div class="manual-game-content">
+                <h3>操作</h3>
+                <ul>
+                    <li>左右移動：← / →</li>
+                    <li>爆弾の着弾位置：↑ / ↓、投擲：Space</li>
+                    <li>装備したオトモスキル：Z / X / C。必殺技：V</li>
+                    <li>UIはマウスクリック。ゲームオーバー演出後にホームへ戻るときはSpace。</li>
+                </ul>
+                <h3>ルール</h3>
+                <ul>
+                    <li>爆弾は所持上限まで時間で補充されます。</li>
+                    <li>敵が出終わり、画面内の敵をすべて倒すと次のWaveへ進みます。</li>
+                    <li>ホームのスキルガチャは未実装です。</li>
+                </ul>
+                <div class="manual-downloads"><a
+                        href="https://drive.google.com/file/d/1i8zCdus-vOQ-KaE83p5uE_9-xqK1dx_b/view?usp=drive_link"
+                        target="_blank" rel="noopener noreferrer">Windows版</a><a
+                        href="projects/bomb-crash.html">作品紹介</a></div>
+            </div>
+        </details>
+        <details class="manual-section" id="overdrive">
+            <summary>
+                <h2>BombCrash OverDrive</h2><span>敵の爆発カウントを見て戦うサバイバルアクション。</span>
+            </summary>
+            <div class="manual-game-content">
+                <h3>操作</h3>
+                <p>マウスで照準を合わせて爆弾を投げます。敵の残りカウントを確認し、時間切れ前に脅威を倒します。レベルアップ時にスキルを選び、ホームではスクラップで基本性能を強化します。</p>
+                <div class="manual-downloads"><a href="https://unityroom.com/games/bomb-crash_overdrive" target="_blank"
+                        rel="noopener noreferrer">Unityroomでプレイ</a><a href="projects/bomb-crash-overdrive.html">作品紹介</a>
+                </div>
+            </div>
+        </details>
+        <details class="manual-section" id="mouse-trap">
+            <summary>
+                <h2>ねずみとり / MouseTrap</h2><span>職員室から図書室へ進む公開デモ。</span>
+            </summary>
+            <div class="manual-game-content">
+                <h3>操作</h3>
+                <ul>
+                    <li>移動：W / A / S / D</li>
+                    <li>近くの対象を調べる・決定する：E または Space</li>
+                    <li>部屋移動の画面を閉じる：E または Space</li>
+                </ul>
+                <p>公開デモは職員室から図書室へ進み、本を返却するとデモ用エンディングに到達します。</p>
+                <div class="manual-downloads"><a
+                        href="https://drive.google.com/file/d/1TGgH_VYxalOJYnn1BZGu6jn8444vmU6E/view?usp=drive_link"
+                        target="_blank" rel="noopener noreferrer">デモを入手</a><a href="projects/nezumitori.html">作品紹介</a>
+                </div>
+            </div>
+        </details>
+        <details class="manual-section" id="algomate">
+            <summary>
+                <h2>Algomate Colony</h2><span>命令を入力してロボットに資源を採集・運搬させます。</span>
+            </summary>
+            <div class="manual-game-content">
+                <h3>操作とコマンド</h3>
+                <p>ロボットを選び、1行に1命令を入力します。各命令の末尾に <code>;</code> を付けます。</p>
+                <ul>
+                    <li><code>Move(場所);</code> 指定場所へ移動します。</li>
+                    <li><code>Gather(対象);</code> 対象へ移動して採集します。</li>
+                    <li><code>Deposit(素材名, 数量);</code> 倉庫に素材を預けます。</li>
+                </ul>
+                <pre><code>Move(rock);
 Gather(rock);
 Move(warehouse);
 Deposit(rock, 30);</code></pre>
-					<p>拠点パネルで必要な素材を確認し、条件を満たすと拠点をレベルアップできます。</p>
-					<h3>入手</h3>
-					<ul class="actions download-actions">
-						<li><a href="https://drive.google.com/file/d/1rnjmrkqYXmTL-8J5vs-NfJi5iNY57M8A/view?usp=drive_link" class="button primary" target="_blank" rel="noopener noreferrer">実行ファイルをダウンロード</a></li>
-						<li><a href="algomate.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<details class="manual-section" id="absolutecolor">
-					<summary><h2>AbsoluteColor</h2><span>RGBスライダーでお題の色を再現する。</span></summary>
-					<div class="manual-game-content">
-					<p>お題の色を、RGBスライダーで再現する全5ラウンドの色合わせゲームです。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>赤・緑・青のスライダーを動かして、お題の色に近づけます。調整中の色はプレビューで確認できます。</li>
-						<li>決定すると、その時点の値が回答になります。</li>
-						<li>制限時間は最初のラウンドが15秒で、ラウンドごとに前のラウンドの0.9倍になります。時間切れのときは、その時点の値で採点されます。</li>
-						<li>結果を確認したら「次へ」で進みます。5ラウンド後に総合結果が表示されます。</li>
-					</ul>
-					<h3>入手</h3>
-					<p>実行ファイルはありません。</p>
-					<ul class="actions download-actions">
-						<li><a href="absolutecolor.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<details class="manual-section" id="swordslicer">
-					<summary><h2>超回転！ぶーめらんブレード</h2><span>剣を回転させて投げ、敵から防衛ラインを守る。</span></summary>
-					<div class="manual-game-content">
-					<p>剣を回転させて投げ、迫る敵から防衛ラインを守る2Dサバイバルアクションです。</p>
-					<h3>操作</h3>
-					<ul>
-						<li>ホームで難易度を選び、所持している通貨で強化してから戦闘を始めます。</li>
-						<li>剣の近くを押してドラッグし、剣を回転させます。</li>
-						<li>指（ボタン）を離すと剣を投げます。ドラッグの方向と回転量が、飛び方と攻撃の間隔に反映されます。</li>
-						<li>敵を倒すと通貨が手に入ります。敵が防衛ラインに到達するか、撤退すると戦績が表示され、ホームまたはリトライへ進めます。</li>
-					</ul>
-					<h3>入手</h3>
-					<p>実行ファイルはありません。</p>
-					<ul class="actions download-actions">
-						<li><a href="swordslicer.html" class="button">作品ページ</a></li>
-					</ul>
-					</div>
-				</details>
-
-				<footer>
-					<ul class="stats">
-						<li>Unity</li>
-					</ul>
-				</footer>
-			</article>
-		</div>
-
-		<section id="sidebar">
-			<section id="intro">
-				<a href="index.html" class="logo"><img src="images/Hiyoko_icon.png" alt="ポートフォリオのトップページ" /></a>
-				<header>
-					<h2>Game Portfolio</h2>
-					<p>Unity / C#の制作作品と実装例を紹介しています。</p>
-				</header>
-			</section>
-		</section>
-	</div>
-
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
-	<script src="assets/js/site.js"></script>
-
+                <p>公開範囲はチュートリアルまでです。</p>
+                <div class="manual-downloads"><a
+                        href="https://drive.google.com/file/d/1rnjmrkqYXmTL-8J5vs-NfJi5iNY57M8A/view?usp=drive_link"
+                        target="_blank" rel="noopener noreferrer">Windows版</a><a
+                        href="projects/algomate-colony.html">作品紹介</a></div>
+            </div>
+        </details>
+        <details class="manual-section" id="finger-dojo">
+            <summary>
+                <h2>指道場 / FingerDojo</h2><span>入力タイミングと行動選択で戦う試作ゲーム。</span>
+            </summary>
+            <div class="manual-game-content">
+                <ul>
+                    <li>画面のボタンで「指撃」「カウンター」「休む」を選びます。</li>
+                    <li>指撃は動くタイミングバーを狙って押します。判定位置が良いほどダメージが上がります。</li>
+                    <li>カウンターは入力後0.5秒以内に攻撃を受けると反撃します。</li>
+                    <li>休息は2秒かけてHPを回復しますが、被弾すると中断します。</li>
+                </ul>
+                <p>現在は試作段階で、実行ファイルはありません。</p><a href="projects/finger-dojo.html">作品紹介</a>
+            </div>
+        </details>
+        <details class="manual-section" id="absolute-color">
+            <summary>
+                <h2>AbsoluteColor</h2><span>RGBスライダーでお題の色を再現する全5ラウンド。</span>
+            </summary>
+            <div class="manual-game-content">
+                <ul>
+                    <li>赤・緑・青のスライダーで色を調整します。</li>
+                    <li>各ラウンドは初回15秒。次ラウンドは前のラウンドの0.9倍です。</li>
+                    <li>時間切れは、その時点の値で採点します。結果確認後に「次へ」で進みます。</li>
+                </ul>
+                <div class="manual-downloads"><a href="https://unityroom.com/games/absolutecolor01" target="_blank"
+                        rel="noopener noreferrer">Unityroomでプレイ</a><a href="projects/absolute-color.html">作品紹介</a></div>
+            </div>
+        </details>
+        <details class="manual-section" id="sword-slicer">
+            <summary>
+                <h2>超回転！ぶーめらんブレード</h2><span>剣を回転させて投げ、防衛ラインを守ります。</span>
+            </summary>
+            <div class="manual-game-content">
+                <ul>
+                    <li>ホームで難易度と強化を選びます。</li>
+                    <li>剣の近くを押してドラッグし、指（ボタン）を離して投げます。</li>
+                    <li>ドラッグ方向と回転量が飛び方と攻撃間隔に反映されます。</li>
+                    <li>敵を倒すと通貨を獲得。防衛ラインに到達するか撤退すると結果が表示されます。</li>
+                </ul>
+                <div class="manual-downloads"><a href="https://unityroom.com/games/sword-slicer" target="_blank"
+                        rel="noopener noreferrer">Unityroomでプレイ</a><a href="projects/sword-slicer.html">作品紹介</a></div>
+            </div>
+        </details>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="index.html"><span class="mark">H</span><span>HINATA
+                SHIMIZU<small>UNITY GAME PROGRAMMER</small></span></a>
+        <p>© 2026 Hinata Shimizu</p><a class="back-top" href="#main">ページ上部へ ↑</a>
+    </footer>
 </body>
 
 </html>

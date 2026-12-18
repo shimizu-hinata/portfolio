@@ -172,3 +172,7 @@
 3. ユーザーが公開対象の差分を確認・承認した後にのみ、公開版の選択とデプロイを進める。GitHub Pagesの管理設定・公開元も確認する。
 4. 200%拡大、スクリーンリーダー、実機表示のアクセシビリティ確認を行い、必要な修正だけを加える。
 5. デプロイ後にローカル・公開版の主要ページ、作品数、画像、リンク、動画、CSS/JSの一致を確認する。作業開始時からの未コミット差分は保持したまま不用意に公開しない。
+
+## 2026-12-19 layout update
+
+The original audit notes below record the former site structure and are historical context, not current task instructions. The site now uses `assets/css/site.css`, `assets/js/site.js`, `assets/media/{images,videos}`, and kebab-case canonical files under `projects/`. Current structure and preview steps are in the repository `README.md`.
