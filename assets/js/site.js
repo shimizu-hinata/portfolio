@@ -218,10 +218,11 @@ const projects = [
     ],
     reflection: '再構成時の変更点や計測記録は、公開資料からは確認できません。',
     scale: '個人制作でリメイク',
-    duration: '1ヵ月'
+    duration: '8ヵ月'
   },
   {
     id: 'nezumitori',
+    promoVideo: { youtube: 'mZq_IK0HRl0', caption: 'ねずみとり-PV' },
     gameplayClips: [
       {
         file: 'nezumitori-compose-ui-01.mp4',
@@ -250,7 +251,7 @@ const projects = [
     title: 'ねずみとり / MouseTrap',
     kind: '2名制作',
     type: 'team',
-    genre: '2D探索アドベンチャー',
+    genre: '脱出アドベンチャー',
     summary: '部屋を調べ、会話やアイテム、パズルを手がかりに進む探索ゲーム。現在公開されているデモ範囲も明記。',
     tech: [
       'Unity 6',
@@ -296,7 +297,7 @@ const projects = [
       '本を正しい順序で戻す'
     ],
     reflection: 'デモでは一部の部屋や企画段階のキャラクターを操作できません。完成版の範囲として誤解されないよう、公開デモで遊べる範囲と企画内容を分けて表示しています。',
-    scale: '2名制作',
+    scale: '2名制作（イラスト1名・プログラム1名）',
     duration: '記録未確認'
   },
   {
@@ -744,6 +745,8 @@ if (body?.dataset.project) {
         <p>${characteristic.body}</p>${characteristic.note ? `<small class="characteristic-note">${characteristic.note}</small>` : ''}</article>`).join('')}</div>
         <p class="characteristic-intent">基礎強化は4項目に絞り、爆弾特性は解放コストとラン中の段階強化を通して、入手時の変化を感じられる役割にしています。</p>
         </section>` : '';
+    const nezumitoriStoryMarkup = p.id === 'nezumitori' ? `<section class="nezumitori-story" aria-labelledby="nezumitori-story-title"><div class="section-heading"><div><p class="eyebrow">STORY &amp; OBJECTIVE</p><h2 id="nezumitori-story-title">迷い込んだ孤児院から、外の世界へ</h2></div><p>物語全体の設定と、デモで実際に遊べる目的を分けて紹介します。</p></div><div class="nezumitori-story-intro"><figure><img src="../${imageRoot}nezumitori/group-photo.png" alt="孤児院に集う少女たちと火の子" loading="lazy"></figure><div><span class="story-chip">STORY</span><h3>少女たちと、孤児院に残る火の子</h3><p>好奇心に導かれて孤児院へ迷い込んだ少女たち。そこで出会うのは、ずっと孤児院にひとりでいた火の子です。</p><p>部屋に灯るロウソクの火をたどり、少女たちは建物の秘密へ近づいていきます。火の子が彼女たちを外へ導く理由と、孤児院に隠された過去が物語の軸になります。</p></div></div><div class="nezumitori-goal"><div><span class="story-chip">PLAYABLE DEMO</span><h3>デモでは図書室の謎を解き、先へ進む</h3><p>現在のデモでは、職員室から図書室へ。散らばった本を正しい順番に戻し、次の部屋へ進む手がかりを得ることが目標です。</p></div><figure><img src="../${imageRoot}nezumitori/compose-ui-still.png" alt="図書室の本を正しい位置へ並べるパズル" loading="lazy"><figcaption>手がかりを集め、本の並びを完成させる</figcaption></figure></div><ol class="nezumitori-flow"><li><b>01</b><span>部屋を調べる</span><small>人物や家具を調べて情報を集める</small></li><li><b>02</b><span>手がかりをつなぐ</span><small>会話・メモ・アイテムから謎を読み解く</small></li><li><b>03</b><span>仕掛けを解く</span><small>本や肖像画など、部屋ごとの謎に挑む</small></li><li><b>04</b><span>次の場所へ</span><small>解決した謎を鍵に、探索範囲を広げる</small></li></ol><p class="notice">孤児院の過去やエンディング分岐は企画資料に記載された物語全体の構想です。公開デモで遊べる範囲とは異なります。</p></section>` : '';    const sourceDocumentMarkup = p.id === 'nezumitori' ? `<section class="source-document" aria-labelledby="source-document-title"><div class="section-heading"><div><p class="eyebrow">PROJECT OVERVIEW</p><h2 id="source-document-title">ゲーム概要資料</h2></div><a class="document-open-link" href="../assets/media/documents/ねずみとり-ゲーム概要.pdf" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a></div><div class="document-viewer"><iframe src="../assets/media/documents/ねずみとり-ゲーム概要.pdf#view=FitH" title="ねずみとり ゲーム概要資料 PDF" loading="lazy"></iframe></div></section>` : '';
+    const promoVideoMarkup = p.promoVideo ? `<section class="promo-video-section" aria-labelledby="promo-video-title"><div class="section-heading"><div><p class="eyebrow">PROMOTION VIDEO</p><h2 id="promo-video-title">作品紹介PV</h2></div><p>ゲームの世界観や雰囲気を映像で紹介します。</p></div><div class="promo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${p.promoVideo.youtube}" title="${p.promoVideo.caption}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>` : '';
     const gameplayVideos = p.id === 'bomb-crash-overdrive' ? [...(p.gameplayClips || []), ...(p.gameplay ? [p.gameplay] : [])] : [...(p.gameplay ? [p.gameplay] : []), ...(p.gameplayClips || [])];
     const gameplayMarkup = gameplayVideos.length ? `<section class="gameplay-section" aria-labelledby="gameplay-title">
       <div class="section-heading">
@@ -809,7 +812,7 @@ if (body?.dataset.project) {
         <figure class="project-visual${p.id === 'nezumitori' ? ' project-visual--contain' : ''}">
         <img src="../${imageRoot + p.image}" alt="${p.alt}" fetchpriority="high">
         <figcaption>${p.alt}</figcaption>
-        </figure>${gameplayMarkup}<section class="story-grid">
+        </figure>${promoVideoMarkup}${nezumitoriStoryMarkup}${sourceDocumentMarkup}${gameplayMarkup}<section class="story-grid">
         <div class="story-label">01 / 制作の背景</div>
         <div class="story-copy">
         <h2>企画の出発点</h2>
