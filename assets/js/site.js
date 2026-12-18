@@ -89,7 +89,7 @@ const projects = [
   {
     id: 'bomb-crash',
     listed: false,
-    role: '企画・プログラミング・UI実装',
+    role: '企画・プログラミング・UI実装（イラスト制作は担当外）',
     links: [
       {
         label: 'Windows版を入手',
@@ -131,7 +131,7 @@ const projects = [
       '敵を迎撃して次のWaveへ進む'
     ],
     reflection: '表示Wave番号より1大きい番号を生成器へ渡すため、番号と敵比重・ボス周期の対応確認が必要です。IntervalWaveData.readyTimeは生成されますが、進行側は固定1秒待機です。敵候補が空の場合などの境界条件検証も改善候補です。',
-    scale: '3名制作',
+    scale: '3名のチーム制作',
     duration: '3ヵ月',
     codeTitle: 'Wave出現重みを時間軸から計算する',
     code: 'float t = Mathf.InverseLerp(pattern.startWave, pattern.peakWave, waveNumber);\nfloat weight = Mathf.Lerp(0f, pattern.peakWeight, Mathf.Clamp01(t));\n\nif (weight > 0f)\n    options.Add(new IntervalWaveData.EnemySpawnOption\n    {\n        enemySO = pattern.enemySO,\n        weight = weight\n    });',
@@ -758,6 +758,15 @@ if (body?.dataset.project) {
       </div>
       <div class="gameplay-video-grid">${gameplayVideos.map(renderGameplayVideo).join('')}</div>
     </section>` : '';
+    const editorStories = p.id === 'kaomoji-clash' ? stories.filter(story => story.media.some(media => media.file)) : [];
+    const editorMedia = editorStories.flatMap(story => story.media.filter(media => media.file));
+    const editorMarkup = editorMedia.length ? `<section class="gameplay-section editor-recordings" aria-labelledby="editor-recordings-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">UNITY CUSTOM EDITOR</p><h2 id="editor-recordings-title">カスタムエディター</h2></div>
+        <p>ゲームプレイ画面とは分けて、Unity Editorでデータを設定する操作記録を紹介します。</p>
+      </div>
+      <div class="gameplay-video-grid">${editorMedia.map(renderMedia).join('')}</div>
+    </section>` : '';
     const technicalMarkup = stories.length ? `${remakeComparisonMarkup}${remakeDesignMarkup}${remakeGrowthMarkup}<section class="tech-section" id="implementation" aria-labelledby="tech-section-title">
         <div class="section-heading">
         <div>
@@ -777,7 +786,7 @@ if (body?.dataset.project) {
         </pre>
         <p class="code-caption">${p.codeNote}</p>
         </details>` : ''}</div>
-        <div class="tech-story-media ${story.media.length === 1 ? 'is-single' : ''}">${story.media.map(renderMedia).join('')}</div>
+        <div class="tech-story-media ${story.media.length === 1 ? 'is-single' : ''}">${(p.id === 'kaomoji-clash' ? story.media.filter(media => !media.file) : story.media).map(renderMedia).join('')}</div>
         </article>`).join('')}</div>
         </section>` : '';
     host.innerHTML = `<div class="project-hero">
@@ -819,7 +828,7 @@ if (body?.dataset.project) {
         <p>${p.origin}</p>
         <p class="notice">制作時の個人的な経緯ではなく、既存の企画・仕様・作品内容から確認できる狙いを整理しています。</p>
         </div>
-        </section>${technicalMarkup}${characterImages.length ? `<section class="character-gallery"><div class="section-heading"><div><p class="eyebrow">CHARACTERS</p><h2>キャラクタービジュアル</h2></div><p>立ち絵全体が見えるよう、一覧で並べて紹介します。</p></div><div class="character-gallery-grid">${characterImages.map(image => `<figure><img src="../${imageRoot + image.image}" alt="${image.alt}" loading="lazy"><figcaption>${image.alt}</figcaption></figure>`).join('')}</div></section>` : ''}${extraGallery.length ? `<section class="project-gallery">
+        </section>${technicalMarkup}${editorMarkup}${characterImages.length ? `<section class="character-gallery"><div class="section-heading"><div><p class="eyebrow">CHARACTERS</p><h2>キャラクタービジュアル</h2></div><p>立ち絵全体が見えるよう、一覧で並べて紹介します。</p></div><div class="character-gallery-grid">${characterImages.map(image => `<figure><img src="../${imageRoot + image.image}" alt="${image.alt}" loading="lazy"><figcaption>${image.alt}</figcaption></figure>`).join('')}</div></section>` : ''}${extraGallery.length ? `<section class="project-gallery">
         <div class="section-heading">
         <div>
         <p class="eyebrow">MORE SCREENS</p>
