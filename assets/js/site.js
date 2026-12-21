@@ -24,7 +24,7 @@ const projects = [
     kind: '個人制作',
     type: 'personal',
     genre: 'ビルドアクション',
-    summary: '顔文字を組み立て、引っ張って射出。記号パーツの構成がキャラクターの性能にもつながるトップダウンアクション。',
+    summary: '顔文字パーツを組み替えて引っ張り、敵へ射出するトップダウンアクションを制作しました。パーツ構成は見た目と能力の両方に反映されます。',
     tech: [
       'Unity 6',
       'C#',
@@ -71,14 +71,15 @@ const projects = [
         alt: 'PC版のクリック移動操作画面'
       }
     ],
-    goal: '記号を集めて顔文字を組み替え、より強い構成で次のWaveへ挑む。',
+    goal: '記号パーツで顔文字の見た目と能力を組み立て、Waveを突破して次のエリアへ挑む遊びを目指しました。',
     origin: '顔文字のパーツ選択を見た目だけで終わらせず、性能と戦略へ結び付ける企画です。パーツ収集・組み替え・再挑戦をひとつのプレイループとして構成しています。',
     process: [
-      'エリアと難易度を選ぶ',
-      'ドラッグして顔文字を射出し、Waveを攻略する',
-      '報酬のパーツや経験値を得る',
-      '部位構成を変えて次の戦闘へ進む'
+      'エリアと難易度を選び、出撃条件を確かめてから戦闘に入れるようにしました。',
+      'ドラッグ射出で敵と戦い、Waveを突破する流れを作りました。',
+      '戦闘後にパーツや経験値を得て、次のビルドへつなげました。',
+      'パーツ構成を変えて次の戦闘に挑み直せるようにしました。'
     ],
+    experience: '選んだ記号が顔文字の姿と能力を変え、ビルドの違いを戦闘で試す面白さを体験してほしいです。',
     highlights: [
       { title: 'パーツ構成を4つの能力値へ反映', approach: 'KaomojiPartDataから装備部位ごとのレベル値を読み、Speed・Power・Guard・Staminaを合算します。未装備の部位は集計を飛ばし、パーツタグも別に数えます。', outcome: '顔文字のパーツを組み替えると、見た目だけでなく4能力とタグ由来のスキル条件が変わる構成です。' },
       { title: 'エリア・敵・パーツの設定をデータ化', approach: 'AreaDataや敵・記号パーツのScriptableObjectに個別設定を持たせ、対応するカスタムエディターから登録できるようにしています。', outcome: 'エリア条件や出現対象、パーツの数値をゲーム進行の処理から分けて調整でき、設定を再利用できます。' }
@@ -107,7 +108,7 @@ const projects = [
     kind: 'チーム制作',
     type: 'team',
     genre: 'ウェーブ防衛アクション',
-    summary: '凍結爆弾で敵を迎撃し、Waveを攻略するアクションゲーム。敵の出現設定から戦闘進行までを実装。',
+    summary: '3名のチームで企画・プログラミング・UI実装を担当し、凍結爆弾で敵を迎撃してWaveを生き残るアクションを制作しました。',
     tech: [
       'Unity',
       'C#',
@@ -125,14 +126,15 @@ const projects = [
         alt: 'DelayPulseのスキルScriptableObject設定'
       }
     ],
-    goal: '迫る敵を迎撃し、Waveが進むごとに厳しくなる戦場をできるだけ長く生き残る。',
+    goal: '敵の爆発カウントを読みながら迎撃対象を選び、Waveが進むほど厳しくなる戦場を生き延びる遊びを目指しました。',
     origin: '敵を倒すだけでなく、出現の組み合わせやWave進行そのものを遊びの変化にするため、設定データから戦闘を組み立てる構成にしました。',
     process: [
-      'Waveルールを設定する',
-      'ルールから出現内容を生成する',
-      '進行管理がスポーン処理へ渡す',
-      '敵を迎撃して次のWaveへ進む'
+      'Waveごとに敵の出現候補や比率を設定できるようにしました。',
+      '設定からそのWaveの出現内容を組み立てます。',
+      'Wave進行と敵の抽選・生成を役割ごとの処理に分けました。',
+      '爆弾で敵を迎撃し、次のWaveへ進む戦闘を用意しました。'
     ],
+    experience: '敵の耐久だけでなく爆発までの残り時間も見て、限られた時間で誰を先に倒すか考える緊張を体験してほしいです。',
     highlights: [
       { title: 'Waveごとの敵構成をルールから生成', approach: 'EndlessWaveRuleに敵の登場Waveとピーク時の重みを登録し、WaveGeneratorが開始Waveからピークまでの出現重みを補間します。WaveManagerの進行処理とEnemySpawnControllerの抽選・生成も分けています。', outcome: '敵ごとの出現時期や比率をルールデータで調整でき、Waveが進むにつれて候補構成を変えられます。' },
       { title: 'スキル設定と効果素材を分離', approach: 'オトモスキルのクールタイム・コスト・発動前後のPrefab参照を設定アセットにまとめています。', outcome: 'スキルごとの数値や演出素材をInspectorで設定し、共通の発動処理から使える構成です。' }
@@ -176,7 +178,7 @@ const projects = [
     kind: 'チーム・リメイクは個人制作',
     type: 'personal',
     genre: 'ローグライクアクション',
-    summary: '爆発までのカウントを持つ敵を見極め、爆弾とラン中のスキル選択で戦場をさばくBomb Crashの再構成版。',
+    summary: '旧作の「カウントダウン付きの敵を爆弾で倒す」核を受け継ぎ、時間経過で戦場が変化するエンドレスサバイバルへ作り直しました。',
     tech: [
       'Unity 6',
       'C#',
@@ -215,17 +217,17 @@ const projects = [
         alt: '時間ごとの敵出現スケジュール'
       }
     ],
-    goal: '敵の爆発タイミングを読み、限られた時間の中で狙いとスキルを選んで生き残る。',
+    goal: '敵ごとの残り時間を読み、爆弾の狙いとラン中のスキルを選びながら生き残るプレイを目指しました。',
     origin: 'Bomb Crashの遊びを再構成し、強化システムの導線や単調な戦闘の改善を目的とし個人制作として作り直しました。',
     process: [
-      '敵のカウントを読む',
-      '爆弾を狙って投げる',
-      '強化を選び、次の状況に備える'
+      '敵ごとのカウントを見て、先に処理する相手を判断',
+      '照準を合わせて爆弾を投げ、撃破し経験値とスコアを獲得',
+      'レベルアップ時のスキル選択と、ホームでの爆弾強化を組み合わせ成長を実感'
     ],
+    experience: '迫るカウントに応じて標的を切り替える判断と、出撃前・ラン中それぞれの成長選択を楽しんでほしいと思っています。',
     highlights: [
       { title: '残りカウントを敵の優先順位判断につなぐ', approach: '敵ごとに減るカウントダウンを戦闘中の判断材料にし、耐久値を削る対象を選ぶ遊びへ組み込みました。', outcome: '爆弾で敵を倒すだけでなく、爆発前にどの敵を処理するかが戦況を左右するループになっています。' },
-      { title: '出撃前の強化とラン中の選択を分ける', approach: 'ホームではスクラップで爆弾の基礎性能・特性を育て、ラン中はレベルアップ時に候補からオトモスキルを選びます。', outcome: 'プレイをまたぐ成長と、その場の状況に合わせたビルド選択の両方を用意しています。' },
-      { title: '出現スケジュールをUnity Editorで予測表示', approach: 'SpawnScheduleSOの設定を時間区間ごとに計算し、敵数・出現間隔・耐久倍率やボスの予定をグラフと表へ表示します。', outcome: 'スケジュール値を変えた際の戦場の推移を、プレイ前に確認して調整できるツールです。表示値は設計用の予測で、実プレイ結果ではありません。' }
+      { title: '出撃前の強化とラン中の選択を分ける', approach: 'ホームではスクラップで爆弾の基礎性能・特性を育て、ラン中はレベルアップ時に候補からオトモスキルを選びます。', outcome: 'プレイをまたぐ成長と、その場の状況に合わせたビルド選択の両方を用意しています。' }
     ],
     scale: '個人制作でリメイク',
     duration: '旧作を含め5ヵ月'
@@ -262,7 +264,7 @@ const projects = [
     kind: '2名のチーム制作',
     type: 'team',
     genre: '脱出アドベンチャー',
-    summary: '部屋を調べ、会話やアイテム、パズルを手がかりに進む探索ゲーム。現在公開されているデモ範囲も明記。',
+    summary: '2名で制作した探索ゲームに、プログラミングとプランナー補佐として参加しました。部屋の調査、会話、アイテム、パズルをつなぐデモを用意しています。',
     tech: [
       'Unity 6',
       'C#',
@@ -298,14 +300,15 @@ const projects = [
         alt: 'ツインテール少女のキャラクター'
       }
     ],
-    goal: '職員室から図書室へ進み、散らばった本を正しい順番で戻してデモ用エンディングに到達する。',
+    goal: '職員室から図書室へ進み、散らばった本を正しい順番に戻してデモ用エンディングへ到達する探索体験を作りました。',
     origin: '人物や場所を調べて集めた手がかりが、最後の仕掛けにつながる探索の流れを作ることを目指しました。企画上の舞台と現在のデモ内容は異なるため、遊べる範囲を区別しています。',
     process: [
-      '部屋の対象を調べる',
-      '会話やアイテムから手がかりを得る',
-      '図書室へ移動する',
-      '本を正しい順序で戻す'
+      '部屋の人や物を調べ、会話やアイテムから手がかりを集める流れにしました。',
+      '手がかりをもとに次の場所へ進めるようにしました。',
+      '図書室へ移動し、仕掛けに取り組む段階を用意しました。',
+      '本を正しい順番に戻すとデモ用エンディングへ進む構成にしました。'
     ],
+    experience: '部屋で得た手がかりが後の会話や仕掛けにつながり、観察と推理で次の道を開く感覚を体験してほしいです。',
     highlights: [
       { title: '調べる対象の共通条件を仕組みにまとめる', approach: 'IInteractとInteractに、利用可能状態・前提イベント・調べた後の状態を扱う共通処理をまとめています。', outcome: '部屋の人物やアイテムごとの個別イベントを、同じインタラクトの流れから実装できます。' },
       { title: 'パズルの正解時だけアイテムを消費', approach: 'レシピデータに必要な素材・正しい配置・順序条件を持たせ、全枠を埋めた後に判定します。', outcome: '順番が違うとやり直しになり、正解した場合だけ素材を消費して完成品をインベントリへ追加します。' },
@@ -335,7 +338,7 @@ const projects = [
     kind: '2名のチーム制作',
     type: 'team',
     genre: 'コマンドシミュレーション',
-    summary: 'ロボットにMove・Gather・Depositを命令し、資源を集めて拠点を発展させるシミュレーション。実装範囲はチュートリアルまで。',
+    summary: 'チーム制作のプロトタイプで、ロボットへのMove・Gather・Deposit命令を検査・実行する部分を作りました。公開されている実装範囲はチュートリアルまでです。',
     tech: [
       'Unity',
       'C#',
@@ -381,14 +384,15 @@ const projects = [
         alt: 'チュートリアル画面'
       }
     ],
-    goal: '命令の順番を組み立て、ロボットに資源を集めさせてチュートリアルの拠点目標を達成する。',
+    goal: '命令の順番を考えてロボットを動かし、資源を集めてチュートリアルの拠点目標を達成する体験を目指しました。',
     origin: 'キャラクターを直接動かす代わりに、作業手順を考えてロボットへ命令する遊びを形にしました。',
     process: [
-      'ロボットを選ぶ',
-      'Move・Gather・Depositを順に入力する',
-      '命令を検査して逐次実行する',
-      '資源を倉庫へ運びチュートリアル目標を達成する'
+      'プレイヤーがロボットを選んで作業を任せる形にしました。',
+      'Move・Gather・Depositを並べて作業手順を組めるようにしました。',
+      '入力内容を検査した後、命令を順番に実行する流れを用意しました。',
+      '資源を運び、チュートリアルの拠点目標へつなぐところまでを試作しました。'
     ],
+    experience: 'ロボットを直接動かす代わりに、作業の順番を考えて命令を組み立てるプログラミングの入口を体験してほしいです。',
     highlights: [
       { title: '命令を検査してから1行ずつ実行', approach: 'Move・Gather・Depositの命令や引数を登録済みの定義と照合し、検証結果を表示してから、実行側が各命令を順番に処理します。', outcome: 'ロボットへの操作を手順として並べて確認でき、各Move・Gather・Depositの完了後に次の命令へ進む流れになります。' },
       { title: '移動をWaypoint処理と局所回避に分ける', approach: '目的地までの直線上にWaypointを生成し、RobotMovementが順にたどります。進路の障害物はRaycastで検出し、回避方向を選びます。', outcome: '命令から目的地までの移動を段階的に実行できます。全体経路を探索する方式ではなく、直線経路と局所回避の組み合わせです。' }
@@ -420,7 +424,7 @@ const projects = [
     kind: '2名のチーム制作',
     type: 'team',
     genre: 'タイミング対戦',
-    summary: '指撃・カウンター・休息を使い分け、入力タイミングで1対1の勝敗を決めるバトルゲーム。',
+    summary: '指撃・カウンター・休息を選び、タイミング入力を攻撃結果へつなぐ1対1バトルを試作しました。',
     tech: [
       'Unity',
       'C#',
@@ -450,14 +454,15 @@ const projects = [
         alt: '敵が回復する戦闘場面'
       }
     ],
-    goal: '相手の行動と自分の状態を読み、指撃・カウンター・休息の選択で優位を作る。',
+    goal: '相手の行動と自分の状態を見て、指撃・カウンター・休息を選び分ける対戦を目指しました。',
     origin: '攻撃ボタンを連打するのではなく、行動選択とタイミング判定を戦闘の中心に置く試作として制作しました。',
     process: [
-      '対戦相手と設定を選ぶ',
-      '指撃・カウンター・休息を選択する',
-      'タイミング判定から結果を反映する',
-      'HPと勝敗を確認する'
+      '難易度を選んで対戦を始められるようにしました。',
+      '指撃・カウンター・休息から行動を選べるようにしました。',
+      'タイミング判定を攻撃ダメージへ反映しました。',
+      'HPの変化と勝敗を確認して対戦を締めくくる流れにしました。'
     ],
+    experience: '行動を選ぶだけでなく押すタイミングにも気を配り、読み合いの結果がダメージに変わる感覚を体験してほしいです。',
     highlights: [
       { title: 'タイミング判定を攻撃計算へ渡す', approach: '入力した瞬間にTimingBarの判定倍率を取得し、CombatCalculatorのダメージ計算へ渡します。カウンターは通常攻撃と別の計算処理にしています。', outcome: 'ボタンを押すタイミングが与えるダメージに反映され、カウンターも独立した行動として扱われます。' }
     ],
@@ -485,7 +490,6 @@ const projects = [
     kind: '個人制作',
     type: 'personal',
     genre: '色合わせゲーム',
-    summary: '見本色をRGBスライダーで再現する全5ラウンドのゲーム。回答と色差に応じて判定・得点を表示。',
     tech: [
       'Unity 6',
       'C#',
@@ -494,14 +498,16 @@ const projects = [
     ],
     image: 'absolute-color/cover.png',
     alt: 'AbsoluteColorのサムネイル',
-    goal: '制限時間内にRGBを調整し、見本色へ近づけて全5ラウンドのスコアを伸ばす。',
+    summary: '見本色にRGBスライダーで近づける全5ラウンドの色合わせゲームを作りました。回答色と見本色の差を判定と得点に反映します。',
+    goal: '限られた時間の中で色を見比べ、RGBを調整して5ラウンドの得点を積み重ねる遊びを目指しました。',
     origin: '色を見て調整する操作を、時間制限とラウンド制のある短いゲームにまとめました。',
     process: [
-      '見本色を確認する',
-      'RGBスライダーで回答色を調整する',
-      '決定または時間切れで採点する',
-      '全5ラウンド後に総合結果を見る'
+      '毎ラウンド見本色を提示し、色合わせを始められるようにしました。',
+      'R・G・Bを個別に調整して回答色を作る操作にしました。',
+      '決定または時間切れで回答を採点する流れにしました。',
+      '5ラウンド分の得点を最後にまとめて見られるようにしました。'
     ],
+    experience: '色を目で見てRGBのつまみを動かし、結果をすぐ判定とスコアで確かめる試行錯誤を楽しんでほしいです。',
     highlights: [
       { title: '色差・判定・得点を一か所で計算', approach: '見本色と回答色のRGB各成分の絶対差を平均し、ResultDataで判定と得点を計算します。', outcome: '色の近さをラウンドごとの数値評価へ変換し、同じ結果データを各ラウンド表示と全ラウンドの合計表示に渡します。' },
       { title: '5ラウンドの進行を順番に制御', approach: 'GameManagerのコルーチンで入力時間、判定、ラウンド結果表示を順に進め、全ラウンド後に総合結果へ移ります。', outcome: '各ラウンドの回答と得点を追いながら、最後に5回分をまとめて確認できます。' }
@@ -533,7 +539,7 @@ const projects = [
     kind: '個人制作',
     type: 'personal',
     genre: '防衛サバイバルアクション',
-    summary: '剣をドラッグして回転させて投擲し、敵を迎撃。引く方向と回転量が軌道や攻撃間隔に影響します。',
+    summary: '剣をドラッグして回転させてから投げる防衛アクションを作りました。引く方向と回転量が剣の軌道や攻撃間隔を変えます。',
     tech: [
       'Unity 6',
       'C#',
@@ -542,14 +548,15 @@ const projects = [
     ],
     image: 'sword-slicer/cover.png',
     alt: '超回転！ぶーめらんブレードのサムネイル',
-    goal: '投擲の方向と回転を調整して敵を倒し、防衛ラインを守りながら生き残る。',
+    goal: '投げる方向と回転を調整して敵を倒し、防衛ラインを守り抜く遊びを目指しました。',
     origin: '剣を投げる入力を単なる方向指定にせず、ドラッグ中の回転も飛行と攻撃テンポへ反映する遊びを設計しました。',
     process: [
-      '難易度と強化を選ぶ',
-      '剣をドラッグして回転させる',
-      '離して投擲し、敵を攻撃する',
-      '撃破報酬で強化し、戦績を確認する'
+      '難易度と強化を選び、出撃前にプレイ条件を整えられるようにしました。',
+      'ドラッグ方向と蓄積した回転量を入力として受け取ります。',
+      '指を離すと剣が飛び、軌道に沿って敵を攻撃する動きにしました。',
+      '撃破報酬を強化へつなぎ、ランの戦績を確認できるようにしました。'
     ],
+    experience: '回転を大きくするか、投げる方向をどう取るかを自分で試し、剣の曲がり方と攻撃テンポを操る感覚を体験してほしいです。',
     highlights: [
       { title: 'ドラッグ中の回転を剣の飛行と攻撃間隔へ反映', approach: 'ドラッグ方向から投擲方向を決め、ドラッグ中に蓄積した回転量を飛行中のカーブと攻撃間隔の計算へ使います。攻撃間隔には下限を設けています。', outcome: 'プレイヤーの一度のドラッグ操作が、剣の飛び出す方向・軌道・連続攻撃のテンポに反映されます。' },
       { title: '敵の解放と抽選を時間・難易度データで制御', approach: '敵出現スケジュールを参照し、経過時間と難易度に応じて出現可能な敵を管理してから生成します。', outcome: '進行に応じて敵の種類が追加され、出現候補と撃破報酬・戦績更新を敵生成の流れに結び付けています。' }
@@ -721,7 +728,7 @@ if (body?.dataset.project) {
         </section>` : '';
     const remakeCharacteristicCards = [
       { image: 'characteristic-attachment-bomb.png', title: 'アタッチメントボム', cost: '2,000スクラップ', body: '敵に爆弾を付着させ、1秒後に爆発。特性レベルに応じて付着数が増えます。' },
-      { image: 'characteristic-time-rewind.png', title: 'タイムリワインド', cost: '1,500スクラップ', body: '確率で範囲内の敵のカウントを巻き戻し、時間切れまでの猶予を作ります。', note: '現行データの発動率は5 / 8 / 11 / 14 / 17%。画像内の初期値6%とは異なります。' },
+      { image: 'characteristic-time-rewind.png', title: 'タイムリワインド', cost: '1,500スクラップ', body: '確率で範囲内の敵のカウントを巻き戻し、時間切れまでの猶予を作ります。' },
       { image: 'characteristic-chain-reactor.png', title: 'チェインリアクター', cost: '2,500スクラップ', body: '最初に爆発した敵を起点に、範囲内の敵へ連鎖爆発します。レベルに応じて連鎖数が増えます。' }
     ];
     const remakeGrowthMarkup = p.id === 'bomb-crash-overdrive' ? `<section class="remake-growth" aria-labelledby="remake-growth-title">
@@ -783,12 +790,12 @@ if (body?.dataset.project) {
       </div>
       <div class="gameplay-video-grid">${gameplayVideos.map(renderGameplayVideo).join('')}</div>
     </section>` : '';
-    const editorStories = p.id === 'kaomoji-clash' ? stories.filter(story => story.media.some(media => media.file)) : [];
-    const implementationStories = p.id === 'kaomoji-clash' ? stories.filter(story => !story.media.some(media => media.file)) : stories;
+    const editorStories = stories.filter(story => story.editor || (p.id === 'kaomoji-clash' && story.media.some(media => media.file)));
+    const implementationStories = stories.filter(story => !editorStories.includes(story));
     const editorMarkup = editorStories.length ? `<section class="gameplay-section editor-recordings" aria-labelledby="editor-recordings-title">
       <div class="section-heading">
         <div><p class="eyebrow">UNITY CUSTOM EDITOR</p><h2 id="editor-recordings-title">カスタムエディター</h2></div>
-        <p>エリア・敵・記号パーツを作成するツールと、その操作記録を紹介します。</p>
+        <p>${p.id === 'kaomoji-clash' ? 'エリア・敵・記号パーツを作成するツールと、その操作記録を紹介します。' : '敵の出現スケジュールを設定・予測するUnity Editorツールを紹介します。'}</p>
       </div>
       <div class="editor-recordings-grid">${editorStories.map(story => `<article class="editor-recording"><h3>${story.title}</h3><p>${story.body}</p><div class="editor-recording-media">${story.media.map(renderMedia).join('')}</div></article>`).join('')}</div>
     </section>` : '';
@@ -843,6 +850,24 @@ if (body?.dataset.project) {
         </div>
         </dl>
         </div>
+        <section class="detail-sections">
+        <article class="detail-block">
+        <h2>ゲームの目的</h2>
+        <p>${p.goal}</p>
+        </article>
+        <article class="detail-block">
+        <h2>概要</h2>
+        <p>${p.summary}</p>
+        </article>
+        <article class="detail-block">
+        <h2>ゲームの流れ</h2>
+        <ol>${p.process.map(step => `<li>${step}</li>`).join('')}</ol>
+        </article>
+        <article class="detail-block">
+        <h2>プレイヤーに体験してほしい要素</h2>
+        <p>${p.experience}</p>
+        </article>
+        </section>
         <figure class="project-visual${p.id === 'nezumitori' ? ' project-visual--contain' : ''}">
         <img src="../${imageRoot + p.image}" alt="${p.alt}" fetchpriority="high">
         <figcaption>${p.alt}</figcaption>
@@ -864,20 +889,7 @@ if (body?.dataset.project) {
         <img src="../${imageRoot + g.image}" alt="${g.alt}" loading="lazy">
         <figcaption>${g.alt}</figcaption>
         </figure>`).join('')}</div>
-        </section>` : ''}<section class="detail-sections">
-        <article class="detail-block">
-        <h2>ゲームの目的</h2>
-        <p>${p.goal}</p>
-        </article>
-        <article class="detail-block">
-        <h2>概要</h2>
-        <p>${p.summary}</p>
-        </article>
-        <article class="detail-block">
-        <h2>ゲームの流れ</h2>
-        <ol>${p.process.map(step => `<li>${step}</li>`).join('')}</ol>
-        </article>
-        </section>${p.highlights?.length ? `<section class="project-highlights" aria-labelledby="project-highlights-title">
+        </section>` : ''}${p.highlights?.length ? `<section class="project-highlights" aria-labelledby="project-highlights-title">
         <div class="section-heading"><div><p class="eyebrow">IMPLEMENTATION CHOICES</p><h2 id="project-highlights-title">工夫した点とその結果</h2></div><p>公開ソースや制作資料から確認できる実装上の工夫と、ゲーム内での働きを紹介します。</p></div>
         <div class="project-highlights-grid">${p.highlights.map((item, index) => `<article class="project-highlight"><p class="project-highlight-index">POINT ${String(index + 1).padStart(2, '0')}</p><h3>${item.title}</h3><p><strong>工夫：</strong>${item.approach}</p><p><strong>結果：</strong>${item.outcome}</p></article>`).join('')}</div>
         </section>` : ''}${resourceLinks.length ? `<section class="project-links">
