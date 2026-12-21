@@ -79,9 +79,12 @@ const projects = [
       '報酬のパーツや経験値を得る',
       '部位構成を変えて次の戦闘へ進む'
     ],
-    reflection: '現行資料では、タグ集計処理の重複や、複数のコルーチンが同じ効果を扱う場合の停止タイミングなどを改善候補として整理しています。実機での性能計測や自動テストは未実施です。',
+    highlights: [
+      { title: 'パーツ構成を4つの能力値へ反映', approach: 'KaomojiPartDataから装備部位ごとのレベル値を読み、Speed・Power・Guard・Staminaを合算します。未装備の部位は集計を飛ばし、パーツタグも別に数えます。', outcome: '顔文字のパーツを組み替えると、見た目だけでなく4能力とタグ由来のスキル条件が変わる構成です。' },
+      { title: 'エリア・敵・パーツの設定をデータ化', approach: 'AreaDataや敵・記号パーツのScriptableObjectに個別設定を持たせ、対応するカスタムエディターから登録できるようにしています。', outcome: 'エリア条件や出現対象、パーツの数値をゲーム進行の処理から分けて調整でき、設定を再利用できます。' }
+    ],
     scale: '個人制作',
-    duration: '記録未確認',
+    duration: '2ヵ月',
     codeTitle: 'パーツのレベル値を合算する処理',
     code: 'public Params UpdateTotalPartsParameter(KaomojiPartData[] datas)\n{\n    m_params.speed = m_params.power = 0f;\n    m_params.guard = m_params.stamina = 0f;\n\n    foreach (var part in datas)\n    {\n        if (part == null || part.Data == null) continue;\n        int level = part.Data.levelDetail.Level;\n        m_params.speed += part.Data.speed.GetParameterByLevel(level);\n        m_params.power += part.Data.power.GetParameterByLevel(level);\n        m_params.guard += part.Data.guard.GetParameterByLevel(level);\n        m_params.stamina += part.Data.stamina.GetParameterByLevel(level);\n    }\n    return m_params;\n}',
     codeNote: 'D:/Unity/KaomojiClash/Assets/Scripts/Constants/CharacterStatus.cs の実装から抜粋。'
@@ -130,7 +133,10 @@ const projects = [
       '進行管理がスポーン処理へ渡す',
       '敵を迎撃して次のWaveへ進む'
     ],
-    reflection: '表示Wave番号より1大きい番号を生成器へ渡すため、番号と敵比重・ボス周期の対応確認が必要です。IntervalWaveData.readyTimeは生成されますが、進行側は固定1秒待機です。敵候補が空の場合などの境界条件検証も改善候補です。',
+    highlights: [
+      { title: 'Waveごとの敵構成をルールから生成', approach: 'EndlessWaveRuleに敵の登場Waveとピーク時の重みを登録し、WaveGeneratorが開始Waveからピークまでの出現重みを補間します。WaveManagerの進行処理とEnemySpawnControllerの抽選・生成も分けています。', outcome: '敵ごとの出現時期や比率をルールデータで調整でき、Waveが進むにつれて候補構成を変えられます。' },
+      { title: 'スキル設定と効果素材を分離', approach: 'オトモスキルのクールタイム・コスト・発動前後のPrefab参照を設定アセットにまとめています。', outcome: 'スキルごとの数値や演出素材をInspectorで設定し、共通の発動処理から使える構成です。' }
+    ],
     scale: '3名のチーム制作',
     duration: '3ヵ月',
     codeTitle: 'Wave出現重みを時間軸から計算する',
@@ -167,7 +173,7 @@ const projects = [
       }
     ],
     title: 'BombCrash OverDrive',
-    kind: '個人制作',
+    kind: 'チーム・リメイクは個人制作',
     type: 'personal',
     genre: 'ローグライクアクション',
     summary: '爆発までのカウントを持つ敵を見極め、爆弾とラン中のスキル選択で戦場をさばくBomb Crashの再構成版。',
@@ -210,15 +216,19 @@ const projects = [
       }
     ],
     goal: '敵の爆発タイミングを読み、限られた時間の中で狙いとスキルを選んで生き残る。',
-    origin: 'Bomb Crashの遊びを再構成し、敵のカウントダウンとラン中の選択を軸にした個人制作として作り直しました。',
+    origin: 'Bomb Crashの遊びを再構成し、強化システムの導線や単調な戦闘の改善を目的とし個人制作として作り直しました。',
     process: [
       '敵のカウントを読む',
       '爆弾を狙って投げる',
       '強化を選び、次の状況に備える'
     ],
-    reflection: '再構成時の変更点や計測記録は、公開資料からは確認できません。',
+    highlights: [
+      { title: '残りカウントを敵の優先順位判断につなぐ', approach: '敵ごとに減るカウントダウンを戦闘中の判断材料にし、耐久値を削る対象を選ぶ遊びへ組み込みました。', outcome: '爆弾で敵を倒すだけでなく、爆発前にどの敵を処理するかが戦況を左右するループになっています。' },
+      { title: '出撃前の強化とラン中の選択を分ける', approach: 'ホームではスクラップで爆弾の基礎性能・特性を育て、ラン中はレベルアップ時に候補からオトモスキルを選びます。', outcome: 'プレイをまたぐ成長と、その場の状況に合わせたビルド選択の両方を用意しています。' },
+      { title: '出現スケジュールをUnity Editorで予測表示', approach: 'SpawnScheduleSOの設定を時間区間ごとに計算し、敵数・出現間隔・耐久倍率やボスの予定をグラフと表へ表示します。', outcome: 'スケジュール値を変えた際の戦場の推移を、プレイ前に確認して調整できるツールです。表示値は設計用の予測で、実プレイ結果ではありません。' }
+    ],
     scale: '個人制作でリメイク',
-    duration: '8ヵ月'
+    duration: '旧作を含め5ヵ月'
   },
   {
     id: 'nezumitori',
@@ -249,7 +259,7 @@ const projects = [
       }
     ],
     title: 'ねずみとり / MouseTrap',
-    kind: '2名制作',
+    kind: '2名のチーム制作',
     type: 'team',
     genre: '脱出アドベンチャー',
     summary: '部屋を調べ、会話やアイテム、パズルを手がかりに進む探索ゲーム。現在公開されているデモ範囲も明記。',
@@ -296,9 +306,13 @@ const projects = [
       '図書室へ移動する',
       '本を正しい順序で戻す'
     ],
-    reflection: 'デモでは一部の部屋や企画段階のキャラクターを操作できません。完成版の範囲として誤解されないよう、公開デモで遊べる範囲と企画内容を分けて表示しています。',
+    highlights: [
+      { title: '調べる対象の共通条件を仕組みにまとめる', approach: 'IInteractとInteractに、利用可能状態・前提イベント・調べた後の状態を扱う共通処理をまとめています。', outcome: '部屋の人物やアイテムごとの個別イベントを、同じインタラクトの流れから実装できます。' },
+      { title: 'パズルの正解時だけアイテムを消費', approach: 'レシピデータに必要な素材・正しい配置・順序条件を持たせ、全枠を埋めた後に判定します。', outcome: '順番が違うとやり直しになり、正解した場合だけ素材を消費して完成品をインベントリへ追加します。' },
+      { title: '部屋移動後も調査状態を復元', approach: 'シーン名とHierarchy上の位置から対象を識別し、取得済み・イベント完了・非表示の状態をInteractStateStoreに保存します。', outcome: '同じ部屋へ戻ったときに、再取得できないアイテムや完了済みイベントの状態を引き継げます。' }
+    ],
     scale: '2名制作（イラスト1名・プログラム1名）',
-    duration: '記録未確認'
+    duration: '8ヵ月'
   },
   {
     id: 'algomate-colony',
@@ -318,7 +332,7 @@ const projects = [
       }
     ],
     title: 'Algomate Colony',
-    kind: 'チーム制作',
+    kind: '2名のチーム制作',
     type: 'team',
     genre: 'コマンドシミュレーション',
     summary: 'ロボットにMove・Gather・Depositを命令し、資源を集めて拠点を発展させるシミュレーション。実装範囲はチュートリアルまで。',
@@ -375,9 +389,12 @@ const projects = [
       '命令を検査して逐次実行する',
       '資源を倉庫へ運びチュートリアル目標を達成する'
     ],
-    reflection: '遊べる範囲はチュートリアルまでです。条件分岐やループ、加工、生産、エネルギー管理などは未実装で、ゲーム本編の完成状態ではありません。',
-    scale: 'チーム制作',
-    duration: '記録未確認',
+    highlights: [
+      { title: '命令を検査してから1行ずつ実行', approach: 'Move・Gather・Depositの命令や引数を登録済みの定義と照合し、検証結果を表示してから、実行側が各命令を順番に処理します。', outcome: 'ロボットへの操作を手順として並べて確認でき、各Move・Gather・Depositの完了後に次の命令へ進む流れになります。' },
+      { title: '移動をWaypoint処理と局所回避に分ける', approach: '目的地までの直線上にWaypointを生成し、RobotMovementが順にたどります。進路の障害物はRaycastで検出し、回避方向を選びます。', outcome: '命令から目的地までの移動を段階的に実行できます。全体経路を探索する方式ではなく、直線経路と局所回避の組み合わせです。' }
+    ],
+    scale: '2名のチーム制作（イラスト1名・プログラム1名）',
+    duration: '2ヵ月',
     codeTitle: '命令の目的地をWaypointに分割する',
     code: 'for (int i = 1; i <= stepCount; i++)\n{\n    Vector2 point = Vector2.Lerp(\n        start, end, i / (float)stepCount);\n    waypoints.Enqueue(point);\n}',
     codeNote: '旧作品ページ掲載の経路点生成例。障害物を考慮した全体経路探索ではなく、直線上の点列をたどります。'
@@ -400,7 +417,7 @@ const projects = [
       }
     ],
     title: '指道場 / FingerDojo',
-    kind: 'チーム制作',
+    kind: '2名のチーム制作',
     type: 'team',
     genre: 'タイミング対戦',
     summary: '指撃・カウンター・休息を使い分け、入力タイミングで1対1の勝敗を決めるバトルゲーム。',
@@ -441,9 +458,11 @@ const projects = [
       'タイミング判定から結果を反映する',
       'HPと勝敗を確認する'
     ],
-    reflection: '試作中の作品です。公開動画や開発工数は資料から確認できません。',
-    scale: '個人制作',
-    duration: '記録未確認'
+    highlights: [
+      { title: 'タイミング判定を攻撃計算へ渡す', approach: '入力した瞬間にTimingBarの判定倍率を取得し、CombatCalculatorのダメージ計算へ渡します。カウンターは通常攻撃と別の計算処理にしています。', outcome: 'ボタンを押すタイミングが与えるダメージに反映され、カウンターも独立した行動として扱われます。' }
+    ],
+    scale: '2名のチーム制作（イラスト1名・プログラム1名）',
+    duration: '2ヵ月'
   },
   {
     id: 'absolute-color',
@@ -483,9 +502,12 @@ const projects = [
       '決定または時間切れで採点する',
       '全5ラウンド後に総合結果を見る'
     ],
-    reflection: '資料上、ランク判定順の不具合、イベント解除とシングルトン依存、実機計測や自動テスト未実施を改善点として整理しています。',
+    highlights: [
+      { title: '色差・判定・得点を一か所で計算', approach: '見本色と回答色のRGB各成分の絶対差を平均し、ResultDataで判定と得点を計算します。', outcome: '色の近さをラウンドごとの数値評価へ変換し、同じ結果データを各ラウンド表示と全ラウンドの合計表示に渡します。' },
+      { title: '5ラウンドの進行を順番に制御', approach: 'GameManagerのコルーチンで入力時間、判定、ラウンド結果表示を順に進め、全ラウンド後に総合結果へ移ります。', outcome: '各ラウンドの回答と得点を追いながら、最後に5回分をまとめて確認できます。' }
+    ],
     scale: '個人制作',
-    duration: '記録未確認',
+    duration: '1ヵ月',
     codeTitle: 'RGBの平均絶対差で色差を求める',
     code: 'difference = (|Ranswer - Rtarget|\n            + |Ganswer - Gtarget|\n            + |Banswer - Btarget|) / 3',
     codeNote: '現行実装の指標。知覚色差を表すものではありません。'
@@ -528,9 +550,12 @@ const projects = [
       '離して投擲し、敵を攻撃する',
       '撃破報酬で強化し、戦績を確認する'
     ],
-    reflection: '敵抽選の重み合計が1を超えるデータでは一部の敵が選ばれない問題を資料で確認。重みの正規化と確率分布テストが改善候補です。敵の能力構成が増えた場合は継承からコンポジションへの見直しも検討しています。',
+    highlights: [
+      { title: 'ドラッグ中の回転を剣の飛行と攻撃間隔へ反映', approach: 'ドラッグ方向から投擲方向を決め、ドラッグ中に蓄積した回転量を飛行中のカーブと攻撃間隔の計算へ使います。攻撃間隔には下限を設けています。', outcome: 'プレイヤーの一度のドラッグ操作が、剣の飛び出す方向・軌道・連続攻撃のテンポに反映されます。' },
+      { title: '敵の解放と抽選を時間・難易度データで制御', approach: '敵出現スケジュールを参照し、経過時間と難易度に応じて出現可能な敵を管理してから生成します。', outcome: '進行に応じて敵の種類が追加され、出現候補と撃破報酬・戦績更新を敵生成の流れに結び付けています。' }
+    ],
     scale: '個人制作',
-    duration: '記録未確認'
+    duration: '1ヵ月'
   }
 ];
 const imageRoot = 'assets/media/images/';
@@ -613,14 +638,14 @@ if (body?.dataset.project) {
     const characterImages = p.id === 'nezumitori' ? (p.gallery || []).filter(image => image.image.includes('/character-')) : [];
     const characterImageNames = new Set(characterImages.map(image => image.image));
     const extraGallery = (p.gallery || []).filter(image => !pairedImages.has(image.image) && !characterImageNames.has(image.image) && !(p.id === 'bomb-crash-overdrive' && remakeImageNames.includes(image.image)));
-    const playLinks = (p.links || []).filter(link => link.label.includes('プレイ'));
-    const resourceLinks = (p.links || []).filter(link => !link.label.includes('プレイ'));
-    const playLinksMarkup = playLinks.length ? `<nav class="project-play-links" aria-label="ゲームをプレイ">${playLinks.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</nav>` : '';
+    const playLinks = (p.links || []).filter(link => /プレイ|入手/.test(link.label));
+    const resourceLinks = (p.links || []).filter(link => !/プレイ|入手/.test(link.label));
+    const playLinksMarkup = playLinks.length ? `<nav class="project-play-links" aria-label="ゲームをプレイ・入手">${playLinks.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</nav>` : '';
     const remakeComparisonMarkup = p.id === 'bomb-crash-overdrive' ? `<section class="remake-comparison" aria-labelledby="remake-comparison-title">
         <div class="section-heading">
         <div>
         <p class="eyebrow">REMAKE / BEFORE &amp; AFTER</p>
-        <h2 id="remake-comparison-title">Bomb CrashからOverDriveへ</h2>
+        <h2 id="remake-comparison-title">Bomb Crash（旧作）からBombCrash OverDrive(リメイク)へ</h2>
         </div>
         <p>旧作の仕組みをそのまま引き継いだのではなく、遊びの中心と情報の見せ方を組み直しました。</p>
         </div>
@@ -631,9 +656,9 @@ if (body?.dataset.project) {
         <figcaption>旧作 / Wave 10</figcaption>
         </figure>
         <div>
-        <p class="remake-version-label">BOMB CRASH</p>
+        <p class="remake-version-label">BOMB CRASH（旧作）</p>
         <h3>Waveを越えていく進行</h3>
-        <p>Wave番号と進行ゲージで、ウェーブ制の進み具合を示します。敵ごとのカウントダウンもすでに存在していました。</p>
+        <p>Wave番号と進行ゲージで、ウェーブ制の進み具合を示します。敵ごとのカウントダウンもすでに存在していました。ただし、敵の種類は少なく単調でした。</p>
         </div>
         </article>
         <article class="remake-version">
@@ -642,16 +667,16 @@ if (body?.dataset.project) {
         <figcaption>リメイク / 経過時間 301.3秒</figcaption>
         </figure>
         <div>
-        <p class="remake-version-label">BOMBCRASH OVERDRIVE</p>
+        <p class="remake-version-label">BOMBCRASH OVERDRIVE（リメイク）</p>
         <h3>時間切れになる敵をさばく</h3>
-        <p>敵のカウントダウンを戦闘の中心に置き、経過時間・スコアとあわせて状況を把握できる構成にしました。</p>
+        <p>敵のカウントダウンを戦闘の中心に置き、経過時間・スコアとあわせて状況を把握できる構成にしました。さらにラン中も強化できる仕組みにし、戦略性を高め単調さを減らしました。</p>
         </div>
         </article>
         </div>
         <div class="remake-notes">
         <article>
         <h3>変えた目的</h3>
-        <p>Waveを順に攻略する遊びから、増え続ける敵のうち誰を先に処理するか判断し続けるサバイバルへ焦点を移しました。</p>
+        <p>単調な戦闘、複雑な強化システムだったためそれらを整理し、目的を高スコアを目指すものへと定め直し、直感的に操作できるような形に整えました。</p>
         </article>
         <article>
         <h3>ブラッシュアップ</h3>
@@ -759,15 +784,15 @@ if (body?.dataset.project) {
       <div class="gameplay-video-grid">${gameplayVideos.map(renderGameplayVideo).join('')}</div>
     </section>` : '';
     const editorStories = p.id === 'kaomoji-clash' ? stories.filter(story => story.media.some(media => media.file)) : [];
-    const editorMedia = editorStories.flatMap(story => story.media.filter(media => media.file));
-    const editorMarkup = editorMedia.length ? `<section class="gameplay-section editor-recordings" aria-labelledby="editor-recordings-title">
+    const implementationStories = p.id === 'kaomoji-clash' ? stories.filter(story => !story.media.some(media => media.file)) : stories;
+    const editorMarkup = editorStories.length ? `<section class="gameplay-section editor-recordings" aria-labelledby="editor-recordings-title">
       <div class="section-heading">
         <div><p class="eyebrow">UNITY CUSTOM EDITOR</p><h2 id="editor-recordings-title">カスタムエディター</h2></div>
-        <p>ゲームプレイ画面とは分けて、Unity Editorでデータを設定する操作記録を紹介します。</p>
+        <p>エリア・敵・記号パーツを作成するツールと、その操作記録を紹介します。</p>
       </div>
-      <div class="gameplay-video-grid">${editorMedia.map(renderMedia).join('')}</div>
+      <div class="editor-recordings-grid">${editorStories.map(story => `<article class="editor-recording"><h3>${story.title}</h3><p>${story.body}</p><div class="editor-recording-media">${story.media.map(renderMedia).join('')}</div></article>`).join('')}</div>
     </section>` : '';
-    const technicalMarkup = stories.length ? `${remakeComparisonMarkup}${remakeDesignMarkup}${remakeGrowthMarkup}<section class="tech-section" id="implementation" aria-labelledby="tech-section-title">
+    const technicalMarkup = implementationStories.length ? `${remakeComparisonMarkup}${remakeDesignMarkup}${remakeGrowthMarkup}<section class="tech-section" id="implementation" aria-labelledby="tech-section-title">
         <div class="section-heading">
         <div>
         <p class="eyebrow">IMPLEMENTATION</p>
@@ -775,7 +800,7 @@ if (body?.dataset.project) {
         </div>
         <p>各カードでスクリーンショットや開発時の記録と、対応する実装を紹介します。</p>
         </div>
-        <div class="tech-story-list">${stories.map((story, index) => `<article class="tech-story ${index % 2 ? 'is-reverse' : ''}">
+        <div class="tech-story-list">${implementationStories.map((story, index) => `<article class="tech-story ${index % 2 ? 'is-reverse' : ''}">
         <div class="tech-story-copy">
         <p class="tech-story-index">TECHNICAL POINT ${String(index + 1).padStart(2, '0')}</p>
         <h3>${story.title}</h3>
@@ -786,7 +811,7 @@ if (body?.dataset.project) {
         </pre>
         <p class="code-caption">${p.codeNote}</p>
         </details>` : ''}</div>
-        <div class="tech-story-media ${story.media.length === 1 ? 'is-single' : ''}">${(p.id === 'kaomoji-clash' ? story.media.filter(media => !media.file) : story.media).map(renderMedia).join('')}</div>
+        <div class="tech-story-media ${story.media.length === 1 ? 'is-single' : ''}">${story.media.map(renderMedia).join('')}</div>
         </article>`).join('')}</div>
         </section>` : '';
     host.innerHTML = `<div class="project-hero">
@@ -852,11 +877,10 @@ if (body?.dataset.project) {
         <h2>ゲームの流れ</h2>
         <ol>${p.process.map(step => `<li>${step}</li>`).join('')}</ol>
         </article>
-        <article class="detail-block">
-        <h2>反省点・次の改善</h2>
-        <p>${p.reflection}</p>
-        </article>
-        </section>${resourceLinks.length ? `<section class="project-links">
+        </section>${p.highlights?.length ? `<section class="project-highlights" aria-labelledby="project-highlights-title">
+        <div class="section-heading"><div><p class="eyebrow">IMPLEMENTATION CHOICES</p><h2 id="project-highlights-title">工夫した点とその結果</h2></div><p>公開ソースや制作資料から確認できる実装上の工夫と、ゲーム内での働きを紹介します。</p></div>
+        <div class="project-highlights-grid">${p.highlights.map((item, index) => `<article class="project-highlight"><p class="project-highlight-index">POINT ${String(index + 1).padStart(2, '0')}</p><h3>${item.title}</h3><p><strong>工夫：</strong>${item.approach}</p><p><strong>結果：</strong>${item.outcome}</p></article>`).join('')}</div>
+        </section>` : ''}${resourceLinks.length ? `<section class="project-links">
         <h2>プレイ・ソース・資料</h2>
         <div class="project-link-list">${resourceLinks.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} <span aria-hidden="true">↗</span>
         </a>`).join('')}</div>
@@ -865,4 +889,41 @@ if (body?.dataset.project) {
         <span class="notice">制作期間・工数は資料に記載がないため未記載です。</span>
         </div>`;
   }
+}
+
+const zoomableImages = [...document.querySelectorAll('main img')].filter(image => !image.closest('a'));
+if (zoomableImages.length) {
+  const imageLightbox = document.createElement('dialog');
+  imageLightbox.className = 'image-lightbox';
+  imageLightbox.setAttribute('aria-label', '画像の拡大表示');
+  imageLightbox.innerHTML = '<form method="dialog"><button class="image-lightbox-close" aria-label="閉じる">閉じる ✕</button></form><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.append(imageLightbox);
+  const enlargedImage = imageLightbox.querySelector('img');
+  const enlargedCaption = imageLightbox.querySelector('figcaption');
+  zoomableImages.forEach(image => {
+    image.classList.add('screenshot-zoomable');
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', `${image.alt || '画像'}を拡大表示`);
+  });
+  const showImage = image => {
+    enlargedImage.src = image.currentSrc || image.src;
+    enlargedImage.alt = image.alt;
+    enlargedCaption.textContent = image.closest('figure')?.querySelector('figcaption')?.textContent || image.alt;
+    imageLightbox.showModal();
+  };
+  document.addEventListener('click', event => {
+    const image = event.target.closest('img.screenshot-zoomable');
+    if (image) showImage(image);
+  });
+  document.addEventListener('keydown', event => {
+    const image = event.target.closest?.('img.screenshot-zoomable');
+    if (image && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      showImage(image);
+    }
+  });
+  imageLightbox.addEventListener('click', event => {
+    if (event.target === imageLightbox) imageLightbox.close();
+  });
 }
