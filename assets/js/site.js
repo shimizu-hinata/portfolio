@@ -475,7 +475,7 @@ const projects = [
       youtube: '62C6vth-yDw',
       caption: 'RGBスライダーで色を合わせるゲームプレイ'
     },
-    role: '担当範囲の記録なし',
+    role: '企画・プログラミング',
     links: [
       {
         label: 'Unityroomでプレイ',
@@ -524,7 +524,7 @@ const projects = [
       youtube: 'XoulBDcGWyg',
       caption: '剣を回転させて投げるゲームプレイ'
     },
-    role: '担当範囲の記録なし',
+    role: '企画・プログラミング',
     links: [
       {
         label: 'Unityroomでプレイ',
@@ -837,16 +837,16 @@ if (body?.dataset.project) {
         <dd>${p.scale}<br>${p.role || '資料記載なし'}</dd>
         </div>
         <div class="project-fact">
-        <dt>使用技術</dt>
-        <dd>${p.tech.join(' / ')}</dd>
-        </div>
-        <div class="project-fact">
-        <dt>開発期間</dt>
+        <dt>制作期間</dt>
         <dd>${p.duration}</dd>
         </div>
         <div class="project-fact">
         <dt>オリジナルコンセプト</dt>
         <dd>${p.experience}</dd>
+        </div>
+        <div class="project-fact">
+        <dt>使用技術</dt>
+        <dd>${p.tech.join(' / ')}</dd>
         </div>
         </dl>
         </div>
